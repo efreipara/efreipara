@@ -2,6 +2,12 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.23.2 — 29 novembre 2026
+
+### Corrections
+
+- Dans la FAQ, la présentation du club et les réponses sur les activités proposées et sur le premier saut mettent en avant le tandem et la soufflerie, comme ce que le club organise aujourd’hui.
+
 ## 1.23.1 — 29 novembre 2026
 
 ### Corrections

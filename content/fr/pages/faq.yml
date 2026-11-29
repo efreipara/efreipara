@@ -17,7 +17,7 @@ categories:
     icon: efreipara:parachute
     questions:
       - question: Qu’est-ce qu’Efrei Para ?
-        answer: Efrei Para est un club de parachutisme de l’Efrei. Nous proposons des activités de parachutisme (sauts en ouverture automatique, tandems), de soufflerie, et la progression accompagnée en chute (PAC). Notre objectif est de faire découvrir et pratiquer le parachutisme dans un cadre associatif convivial et sécurisé.
+        answer: Efrei Para est un club de parachutisme de l’Efrei. Nous organisons surtout des sauts en tandem et des baptêmes en soufflerie, et proposons aussi la progression accompagnée en chute (PAC) et des sauts en ouverture automatique (OA). Notre objectif est de faire découvrir et pratiquer le parachutisme dans un cadre associatif convivial et sécurisé.
 
       - question: Comment puis-je contacter l’association ?
         answer: Tu peux nous contacter via notre Discord, sur Instagram, ou par email. Tu peux également venir nous rencontrer lors de nos petits-déjeuners à l’Efrei ou lors de nos événements. On répond à tous les messages !
@@ -75,7 +75,7 @@ categories:
     icon: tabler:plane-tilt
     questions:
       - question: Quelles sont les activités proposées ?
-        answer: Nous proposons plusieurs activités selon ton niveau. Pour débuter, il y a les sauts en ouverture automatique (OA) et les tandems. Pour progresser, nous proposons la progression accompagnée en chute (PAC) et des séances en soufflerie. Toutes nos activités sont encadrées par des professionnels diplômés.
+        answer: Nous organisons surtout des sauts en tandem et des baptêmes en soufflerie, tout au long de l’année. Pour aller plus loin, il y a la progression accompagnée en chute (PAC), la formation vers l’autonomie en chute libre. Des sauts en ouverture automatique (OA) sont aussi possibles. Toutes nos activités sont encadrées par des professionnels diplômés.
         buttons:
           - label: Sauts en tandem
             to: /activites/tandem
@@ -91,7 +91,7 @@ categories:
             icon: activite:oa
 
       - question: Comment se déroule un premier saut ?
-        answer: Pour ton premier saut, nous recommandons l’ouverture automatique (OA). Tu suivras d’abord un briefing théorique complet, puis l’équipement et la préparation au sol. Ensuite, direction l’avion pour le grand saut ! Ton parachute s’ouvrira automatiquement et tu piloteras jusqu’au sol sous les consignes radio de l’instructeur.
+        answer: Pour ton premier saut, nous recommandons le tandem, qui ne demande aucune formation. Sur place, tu as un briefing sécurité et tu t’équipes du harnais. Puis tu montes à 4 000 m avec ton moniteur ou ta monitrice, pour une cinquantaine de secondes de chute libre à 200 km/h avant l’ouverture du parachute. Tu n’as qu’à profiter, ton binôme gère tout jusqu’à l’atterrissage. Si tu préfères sauter en solo dès le début, l’ouverture automatique (OA) est aussi possible, après un briefing théorique complet.
 
       - question: Où se déroulent les sauts ?
         answer: Nos sauts se déroulent sur des zones de saut agréées, en Île-de-France ou à quelques heures de Paris (Péronne, dans la Somme, pour les tandems). Les lieux peuvent varier selon les activités et les disponibilités. Nous organisons également des week-ends et sorties dans d’autres régions pour diversifier les expériences.
