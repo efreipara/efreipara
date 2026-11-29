@@ -16,7 +16,7 @@ categories:
     icon: efreipara:parachute
     questions:
       - question: What is Efrei Para?
-        answer: Efrei Para is Efrei’s skydiving club. We offer skydiving activities (static line jumps, tandems), wind tunnel sessions, and accelerated freefall training (PAC). Our goal is to help students discover and practise skydiving in a friendly and safe club setting.
+        answer: Efrei Para is Efrei’s skydiving club. We mainly organise tandem jumps and wind tunnel first flights, and also offer accelerated freefall training (PAC) and static line (OA) jumps. Our goal is to help students discover and practise skydiving in a friendly and safe club setting.
 
       - question: How can I contact the club?
         answer: You can reach us on our Discord, on Instagram, or by email. You can also come and meet us at our breakfasts at Efrei or at our events. We answer every message!
@@ -74,7 +74,7 @@ categories:
     icon: tabler:plane-tilt
     questions:
       - question: Which activities do you offer?
-        answer: We offer several activities depending on your level. To get started, there are static line jumps (OA) and tandems. To progress, we offer accelerated freefall training (PAC) and wind tunnel sessions. All our activities are supervised by qualified professionals.
+        answer: We mainly organise tandem jumps and wind tunnel first flights, throughout the year. To go further, there’s accelerated freefall training (PAC), the course towards freefalling on your own. Static line (OA) jumps are also possible. All our activities are supervised by qualified professionals.
         buttons:
           - label: Tandem jumps
             to: /en/activities/tandem
@@ -90,7 +90,7 @@ categories:
             icon: activite:oa
 
       - question: What is a first jump like?
-        answer: For your first jump, we recommend a static line jump (OA). You’ll start with a full theory briefing, then gear up and train on the ground. Then it’s off to the plane for the big jump! Your parachute opens automatically and you fly it down to the ground following the instructor’s radio guidance.
+        answer: For your first jump, we recommend a tandem, which needs no training. On site, you get a safety briefing and put on the harness. Then you go up to 4,000 m with your instructor, for about fifty seconds of freefall at 200 km/h before the parachute opens. All you have to do is enjoy it, your instructor handles everything until landing. If you’d rather jump on your own from the start, a static line jump (OA) is also possible, after a full theory briefing.
 
       - question: Where do the jumps take place?
         answer: Our jumps take place at approved drop zones, in the Paris region or a few hours from Paris (Péronne, in the Somme, for tandems). Locations may vary depending on the activity and availability. We also organise weekends and trips to other regions for a wider range of experiences.
