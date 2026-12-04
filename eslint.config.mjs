@@ -11,6 +11,7 @@ export default withNuxt({
     'vue/no-unused-vars': 'error',
     // Le Markdown du contenu passe par <MDC> (rendu en éléments Vue, sans innerHTML)
     'vue/no-v-html': 'error',
+    'vue/no-deprecated-html-elements': 'error',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
   },
 }).append({
