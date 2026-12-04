@@ -32,8 +32,13 @@
   )
 
   const colorMode = useColorMode()
+  // Mode lu une fois monté, comme les parachutes : le HTML prérendu est en clair
+  const mounted = ref(false)
+  onMounted(() => {
+    mounted.value = true
+  })
   const currentColor = computed(() =>
-    colorMode.value === 'dark' ? (props.colorDark ?? props.color) : props.color,
+    mounted.value && colorMode.value === 'dark' ? (props.colorDark ?? props.color) : props.color,
   )
 
   const speedFactor = { slow: 2.5, normal: 1.8, fast: 0.75 }[props.speed]

@@ -2,6 +2,12 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.23.4 — 4 décembre 2026
+
+### Corrections
+
+- Quand l’appareil est réglé en mode sombre, le bouton clair / sombre de l’en-tête affiche maintenant la lune et propose bien de passer en mode clair, au lieu du soleil et de « Passer en mode sombre ».
+
 ## 1.23.3 — 4 décembre 2026
 
 ### Corrections

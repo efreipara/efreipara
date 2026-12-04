@@ -54,6 +54,26 @@ test.describe('thème et accessibilité', () => {
     await expect(html).not.toHaveClass(/\bdark\b/)
   })
 
+  test('système en sombre : le bouton propose le mode clair', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await gotoReady(page, '/')
+    const html = page.locator('html')
+    await expect(html).toHaveClass(/\bdark\b/)
+    await visible(page, page.getByRole('button', { name: 'Passer en mode clair' })).click()
+    await expect(html).not.toHaveClass(/\bdark\b/)
+  })
+
+  test('système en sombre : les parachutes du bloc d’appel prennent leur couleur sombre', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await gotoReady(page, '/')
+    // Bloc « Nous rejoindre » ; le décor de saison, fixé à la fenêtre, est à part
+    const parachutes = page.locator('.parachute-bg:not(.is-fixed)')
+    await expect(parachutes).toHaveCount(1)
+    await expect(parachutes).toHaveAttribute('style', /--drop-color:\s*rgb\(255 255 255/)
+  })
+
   test('les options d’accessibilité s’appliquent et restent après rechargement', async ({
     page,
   }) => {
