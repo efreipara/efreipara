@@ -72,15 +72,17 @@ Les skills ne sont pas dans git : `bun run skills` (`scripts/install-skills.sh`)
 
 Ils s'utilisent selon la demande. Charger le skill avant de commencer, sans attendre qu'il soit nommé.
 
-| Demande                                                                   | Skill                          |
-| ------------------------------------------------------------------------- | ------------------------------ |
-| Créer ou modifier une page, une section, un composant ; accessibilité     | `frontend-ui-engineering`      |
-| Finition visuelle, animation, transition, micro-interaction               | `emil-design-eng`              |
-| Geste, glisser, carrousel, interaction tactile, ressort                   | `apple-design`                 |
-| Bug dont la cause n'est pas évidente, `dev`, `generate` ou build en échec | `debugging-and-error-recovery` |
-| Lenteur, Core Web Vitals, poids des images ou de la vidéo                 | `performance-optimization`     |
-| Fin d'une livraison `feat`, avant le dernier commit                       | `code-review-and-quality`      |
-| Demande floue, où plusieurs interprétations changent le résultat          | `interview-me`                 |
+| Demande                                                                       | Skill                          |
+| ----------------------------------------------------------------------------- | ------------------------------ |
+| Créer ou modifier une page, une section, un composant ; accessibilité         | `frontend-ui-engineering`      |
+| Finition visuelle, animation, transition, micro-interaction                   | `emil-design-eng`              |
+| Geste, glisser, carrousel, interaction tactile, ressort                       | `apple-design`                 |
+| Plusieurs éléments animés ensemble : décalage, enchaînement, entrée de groupe | `choreograph`                  |
+| Animation saccadée, choix des propriétés animées, `will-change`               | `animation-performance`        |
+| Bug dont la cause n'est pas évidente, `dev`, `generate` ou build en échec     | `debugging-and-error-recovery` |
+| Lenteur, Core Web Vitals, poids des images ou de la vidéo                     | `performance-optimization`     |
+| Fin d'une livraison `feat`, avant le dernier commit                           | `code-review-and-quality`      |
+| Demande floue, où plusieurs interprétations changent le résultat              | `interview-me`                 |
 
 - Uniquement sur demande explicite : `code-simplification`, `security-and-hardening`, `security-audit` (audit complet en six phases, rapports dans `reports/`, ignoré par git).
 - Un skill s'applique à la tâche en cours : ignorer ses consignes d'accueil ou de présentation.

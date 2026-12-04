@@ -23,7 +23,9 @@ SOURCES=(
   "$ADDY|skills/interview-me"
   "$ADDY|skills/performance-optimization"
   "$ADDY|skills/security-and-hardening"
+  "$EMIL|skills/animation-performance"
   "$EMIL|skills/apple-design"
+  "$EMIL|skills/choreograph"
   "$EMIL|skills/emil-design-eng"
   "$CLOUDFLARE|skills/security-audit"
 )
