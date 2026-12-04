@@ -100,11 +100,12 @@ Un changement visible se vérifie dans un vrai navigateur :
 
 ## Vérification par Claude dans le navigateur
 
-Pour un changement visible, Claude vérifie la page dans **Brave, en fenêtre visible** : l'utilisateur voit chaque clic et chaque changement en direct. Le mode headless ne s'utilise que sur demande.
+Pour un changement visible, Claude vérifie la page dans un **navigateur visible** : l'utilisateur voit chaque clic et chaque changement en direct. Le mode headless ne s'utilise que sur demande.
 
-- **Avec le serveur MCP Playwright** (`.mcp.json`, chargé au démarrage d'une session ouverte dans le projet, après approbation) : fenêtre visible, chaque action est un appel distinct. Profil temporaire en mémoire (`--isolated`) ; captures dans `test-results/mcp/`.
-- **Sans le MCP** : un script `playwright-core` (fourni par `@playwright/test`) écrit dans le scratchpad de la session, avec `chromium.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', headless: false, slowMo: 400 })` et un contexte neuf.
-- **Jamais** le profil Brave de l'utilisateur, et jamais son serveur : un `bun dev` déjà lancé sur le port 3000 n'est ni arrêté ni réutilisé. Claude sert la page sur un port à part : `bun tests/e2e/serve.ts` (4173, site généré, après `generate`) ou `bun dev --port 3001`.
+- **Dans l'application de bureau Claude : le navigateur intégré** (panneau Browser), à part des navigateurs de l'utilisateur. Claude y lance la page par un nom de [`.claude/launch.json`](../.claude/launch.json) : `site-genere` (`bun tests/e2e/serve.ts`, 4173, après `generate`) ou `dev` (`bun dev --port 3001`). Largeur et thème clair / sombre s'y règlent sans toucher au site ; taille par défaut rétablie et serveur arrêté à la fin.
+- **Ailleurs (`claude` dans un terminal), ou pour voir le rendu de Brave : le serveur MCP Playwright** (`.mcp.json`, chargé au démarrage d'une session ouverte dans le projet, après approbation), qui pilote Brave en fenêtre visible. Profil temporaire en mémoire (`--isolated`) ; captures dans `test-results/mcp/`.
+- **Sans l'un ni l'autre** : un script `playwright-core` (fourni par `@playwright/test`) écrit dans le scratchpad de la session, avec `chromium.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', headless: false, slowMo: 400 })` et un contexte neuf.
+- **Jamais** le profil de l'utilisateur (ni l'extension Claude in Chrome, qui pilote son Chrome et ses comptes), et jamais son serveur : un `bun dev` déjà lancé sur le port 3000 n'est ni arrêté ni réutilisé. Claude sert la page sur un port à part (4173 ou 3001, ci-dessus).
 
 Déroulé :
 
