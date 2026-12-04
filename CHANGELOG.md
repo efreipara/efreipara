@@ -2,6 +2,12 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.23.3 — 4 décembre 2026
+
+### Corrections
+
+- Mise à jour technique du site et de ses outils, avec des correctifs de sécurité pour les outils qui construisent le site. Rien ne change pour les visiteurs.
+
 ## 1.23.2 — 29 novembre 2026
 
 ### Corrections
