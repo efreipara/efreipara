@@ -35,7 +35,6 @@ credentials*.json
 CLAUDE.local.md
 .claude/settings.local.json
 .claude/skills/
-.claude/references/
 
 # Tests
 test-results
