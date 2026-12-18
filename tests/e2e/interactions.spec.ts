@@ -68,8 +68,8 @@ test.describe('thème et accessibilité', () => {
   }) => {
     await page.emulateMedia({ colorScheme: 'dark' })
     await gotoReady(page, '/')
-    // Bloc « Nous rejoindre » ; le décor de saison, fixé à la fenêtre, est à part
-    const parachutes = page.locator('.parachute-bg:not(.is-fixed)')
+    // Bloc « Nous rejoindre » ; le décor de saison, hors de main, est à part
+    const parachutes = page.getByRole('main').locator('.parachute-bg')
     await expect(parachutes).toHaveCount(1)
     await expect(parachutes).toHaveAttribute('style', /--drop-color:\s*rgb\(255 255 255/)
   })
@@ -111,8 +111,11 @@ test.describe('décorations de saison', () => {
     await gotoReady(page, '/')
     const decor = page.locator('.seasonal-decor')
     await expect(decor).toHaveAttribute('data-season', winter.key)
-    await expect(decor.locator('.drop')).toHaveCount(winter.count)
-    await expect(decor.locator('.parachute-bg')).toHaveAttribute('aria-hidden', 'true')
+    // count icônes par bande d'un écran de haut
+    const bands = decor.locator('.parachute-bg')
+    await expect(bands.first()).toBeAttached()
+    await expect(decor.locator('.drop')).toHaveCount(winter.count * (await bands.count()))
+    for (const band of await bands.all()) await expect(band).toHaveAttribute('aria-hidden', 'true')
 
     const menuButton = visible(page, page.getByRole('button', { name: accessibilityMenu }))
     await menuButton.click()
@@ -131,6 +134,27 @@ test.describe('décorations de saison', () => {
       'false',
     )
     await expect(page.locator('.seasonal-decor')).toHaveCount(0)
+  })
+
+  test('la neige couvre toute la page et défile avec elle', async ({ page }) => {
+    await gotoReady(page, '/faq')
+    const decor = page.locator('.seasonal-decor')
+    await expect(decor.locator('.drop').first()).toBeAttached()
+    const { pageHeight, viewport, bands, scrollHeight } = await page.evaluate(() => ({
+      pageHeight: document.body.offsetHeight,
+      viewport: innerHeight,
+      bands: document.querySelectorAll('.seasonal-decor .parachute-bg').length,
+      scrollHeight: document.documentElement.scrollHeight,
+    }))
+    expect(bands).toBe(Math.min(8, Math.ceil(pageHeight / viewport)))
+    expect(bands).toBeGreaterThan(1)
+    // Le décor ne rallonge pas la page
+    expect(scrollHeight).toBe(pageHeight)
+
+    const top = async () => (await decor.boundingBox())!.y
+    const before = await top()
+    await page.evaluate((y) => scrollTo(0, y), viewport)
+    await expect.poll(top).toBeLessThan(before - viewport / 2)
   })
 
   test('les clics traversent la neige', async ({ page }) => {

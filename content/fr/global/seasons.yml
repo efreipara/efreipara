@@ -1,4 +1,5 @@
-# Décorations de saison : icônes qui tombent sur tout le site pendant une période de l’année.
+# Décorations de saison : icônes qui tombent sur toute la page, et défilent avec elle,
+# pendant une période de l’année ; count = nombre d’icônes par hauteur d’écran.
 # Dates MM-JJ incluses, chaque année, vérifiées dans le navigateur ; une période peut passer
 # le 31 décembre (start: '12-20', end: '01-05'). Si deux périodes se chevauchent, la première gagne.
 items:

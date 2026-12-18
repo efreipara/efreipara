@@ -15,8 +15,8 @@
       drift?: number
       /** Part (0 à 1) des parachutes déjà en vol au chargement */
       initialPresence?: number
-      /** Fixé à la fenêtre au lieu de remplir son parent */
-      fixed?: boolean
+      /** Bande d'un écran de haut, empilée à cet index (0, 1…), dont les icônes débordent sur les voisines */
+      band?: number
     }>(),
     {
       icon: 'efreipara-parachute',
@@ -27,7 +27,7 @@
       size: () => ({ min: 14, max: 28 }),
       drift: 24,
       initialPresence: 0,
-      fixed: false,
+      band: undefined,
     },
   )
 
@@ -52,7 +52,7 @@
       // Délai négatif : l'animation a déjà commencé, le parachute est en vol
       const delay = Math.random() < props.initialPresence ? -rand(0, 1) * duration : rand(0, 10)
       return {
-        left: `${Math.random() * 100}vw`,
+        left: `${Math.random() * 100}%`,
         '--delay': `${delay}s`,
         '--duration': `${duration}s`,
         '--size': `${rand(props.size.min, props.size.max)}px`,
@@ -65,8 +65,8 @@
 <template>
   <div
     class="parachute-bg"
-    :class="{ 'is-fixed': props.fixed }"
-    :style="{ '--drop-color': currentColor }"
+    :class="{ 'is-band': props.band !== undefined }"
+    :style="{ '--drop-color': currentColor, '--band': props.band }"
     aria-hidden="true"
   >
     <span v-for="(style, i) in drops" :key="i" class="drop" :style="style">
@@ -85,8 +85,13 @@
     z-index: 0;
   }
 
-  .parachute-bg.is-fixed {
-    position: fixed;
+  /* Fin de chute effacée : une icône sort d'une bande en pleine page */
+  .parachute-bg.is-band {
+    top: calc(var(--band) * 100vh);
+    bottom: auto;
+    height: 100vh;
+    overflow: visible;
+    --end-opacity: 0;
   }
 
   .drop {
@@ -123,7 +128,7 @@
     }
     100% {
       transform: translate(var(--offsetX), 115vh);
-      opacity: 0.25;
+      opacity: var(--end-opacity, 0.25);
     }
   }
 
