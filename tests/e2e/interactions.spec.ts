@@ -151,6 +151,20 @@ test.describe('décorations de saison', () => {
     // Le décor ne rallonge pas la page
     expect(scrollHeight).toBe(pageHeight)
 
+    // Une icône qui attend son départ ne se voit pas (pas de ligne en haut d'une bande)
+    const waiting = await decor.locator('.drop').evaluateAll((drops) =>
+      drops
+        .filter((drop) => {
+          const effect = drop.getAnimations()[0]?.effect
+          return (
+            !!effect && Number(effect.getComputedTiming().localTime) < effect.getTiming().delay!
+          )
+        })
+        .map((drop) => getComputedStyle(drop).opacity),
+    )
+    expect(waiting.length).toBeGreaterThan(0)
+    expect(new Set(waiting)).toEqual(new Set(['0']))
+
     const top = async () => (await decor.boundingBox())!.y
     const before = await top()
     await page.evaluate((y) => scrollTo(0, y), viewport)

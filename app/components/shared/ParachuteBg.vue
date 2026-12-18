@@ -106,6 +106,8 @@
     animation: fall linear infinite;
     animation-duration: var(--duration);
     animation-delay: var(--delay);
+    /* En attente de départ : invisible (0 %), et non posée en haut de sa bande */
+    animation-fill-mode: backwards;
     transform: translateY(-12vh);
     will-change: transform, opacity;
     opacity: 0.85;
