@@ -146,6 +146,17 @@ Adresses courtes à partager pour chaque activité : `/<activité>` mène direct
 
 Page autonome, sans en-tête ni pied de page, pour projeter le QR code du club : fond bleu nuit, parachutes blancs qui tombent, QR code centré, bouton discret vers l'accueil en haut à gauche, bouton plein écran en haut à droite, tous deux nommés pour les lecteurs d'écran. Non indexée.
 
+### Liens du club — `/bio`
+
+Page autonome, sans en-tête ni pied de page, à mettre en lien dans les bios Instagram et LinkedIn, dans l'esprit de bento.me. Profil du club en haut, dans une colonne étroite sur téléphone, au-dessus d'un bloc centré à partir de `md`, dans une colonne fixe à gauche à partir de `xl` : logo, nom, accroche, ville, deux chiffres de l'accueil (membres sur Discord, année de création) et le bouton principal « Découvrir le site ». Puis des cartes carrées de 1 × 1, 2 × 1 ou 2 × 2, sur 2 colonnes puis 4 à partir de `md`, d'environ 170 à 200 px de côté quelle que soit la largeur, portées par les photos du club ; toute la surface d'une carte est son lien (curseur main partout). En haut à droite, le menu d'accessibilité (police dyslexique, contraste élevé ; pas de décorations de saison, absentes de la page) et le bouton clair / sombre. Non indexée.
+
+- Premières cartes, par priorité : Instagram en grande carte (mosaïque de quatre photos, compte, « Suivre ») ; le prochain événement en grande carte (photo de l'activité, date, lieu, « Inscription »), absente sans événement à venir et retirée le lendemain sans nouveau `generate` ; Discord sur deux colonnes, à sa couleur (texte et « Rejoindre », plus le nombre de membres et de membres actifs du serveur, mis à jour environ toutes les heures, absents si Discord n'a jamais répondu) ; « Rejoins le club » avec une photo, vers `/rejoindre`.
+- « Nos activités » : une carte photo par activité, avec son libellé et sa pastille à la teinte de l'activité, vers sa page.
+- « Le club » : la galerie en grande carte (photos des quatre derniers albums), puis l'e-mail du club, l'itinéraire vers l'Efrei (Google Maps), LinkedIn et GitHub en petites cartes, chacune avec sa pastille d'action (« Écrire », « Itinéraire », « Suivre », « Voir »).
+- Bannière de fin bleu nuit « Tout le club sur efreipara.fr », avec le bouton « Visiter le site ».
+
+`/liens`, `/links` et `/bento` mènent directement à `/bio`, sans écran de redirection.
+
 ### Pages légales — `/mentions-legales`, `/reglement`, `/rgpd`
 
 En-tête compact commun (surtitre « Informations légales », titre et description de la page), puis le texte mis en forme depuis le Markdown, avec un sommaire des sections : collant dans la colonne de droite sur grand écran (section en cours surlignée), menu repliable « Sur cette page » au-dessus du texte sur téléphone. Un clic dans le sommaire ou sur un titre fait descendre en douceur jusqu'à la section (immédiat avec « réduire les animations », arrêté par la molette ou le toucher), sans ajouter de `#` à l'adresse ; sur téléphone, le menu se referme d'abord. Titres dans la police de titre, « Dernière mise à jour : » suivi de la date en toutes lettres, en bas, quand elle est renseignée. Les liens externes s'ouvrent dans un nouvel onglet.

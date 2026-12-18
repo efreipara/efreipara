@@ -5,7 +5,7 @@
 
 ## Modèle de menace
 
-- Site **statique et public** : nginx sert des fichiers générés au build. Pas de serveur applicatif, pas d'API, pas de compte, pas de cookie (même pour la langue : `detectBrowserLanguage: false`, la langue vient de l'adresse, `/en/…` pour l'anglais), aucune saisie du visiteur n'est envoyée au site (les formulaires sont externes).
+- Site **statique et public** : nginx sert des fichiers générés au build ; seul processus à côté de nginx, une boucle du conteneur qui relit les chiffres Discord de `/bio` ([5. Service et conteneur](#5-service-et-conteneur)). Pas de serveur applicatif, pas d'API, pas de compte, pas de cookie (même pour la langue : `detectBrowserLanguage: false`, la langue vient de l'adresse, `/en/…` pour l'anglais), aucune saisie du visiteur n'est envoyée au site (les formulaires sont externes).
 - Le contenu vient du dépôt, modifié par les membres qui y ont accès : il est fiable mais pas infaillible, d'où le nettoyage du HTML.
 - Le code est **open source** (dépôt GitHub public) : tout ce qui est commité est lu par n'importe qui.
 - Les risques réels sont donc : la **fuite d'un secret** dans le bundle ou le dépôt, une **injection de script** par le contenu, une **origine externe** non maîtrisée, la **chaîne de dépendances** (outils de build), et la configuration nginx / Docker.
@@ -42,10 +42,12 @@ Règles :
 
 - **Toute nouvelle origine** (image, vidéo, script, police, appel réseau, iframe) est ajoutée à la directive concernée **dans le même commit** que le code qui l'utilise, au plus juste (pas de `https:` générique). Sans cela, le navigateur la bloque en production alors qu'elle fonctionne en `bun dev`.
 - Pas de script tiers : le traceur Plausible est intégré au bundle ; polices et icônes sont servies par le site.
+- Données tierces jamais lues par le navigateur du visiteur : les chiffres du serveur Discord de `/bio` viennent de l'API publique de l'invitation (sans jeton), appelée au build (route `/discord.json`, prérendue) puis toutes les heures par le conteneur ; seuls les deux nombres sont gardés (la réponse nomme aussi l'auteur de l'invitation). La page ne lit que `/discord.json`, sur le site (`connect-src 'self'`) : aucune origine ajoutée à la CSP.
 
 ### 5. Service et conteneur
 
-- Image de service **non-root** (`nginx-unprivileged`, utilisateur 101, port 8080) contenant uniquement `.output/public`.
+- Image de service **non-root** (`nginx-unprivileged`, utilisateur 101, port 8080) contenant `.output/public`, le script `nginx/discord-counts.sh` et le code de l'invitation Discord (`/etc/efreipara/discord-invite`, hors du site servi).
+- Ce script, lancé par l'entrypoint sous l'utilisateur 101, appelle seulement l'API publique d'invitation de Discord (HTTPS sortant, sans jeton) et n'écrit que `/tmp/discord/discord.json`, en extrayant deux nombres de la réponse. Rien n'écoute à part nginx, et `/discord.json` ne contient que ces deux nombres.
 - Les chemins commençant par `.` sont refusés ; un 403 est rendu comme une 404 ; une page inconnue répond un vrai **404** (pas de page 404 en 200). `server_tokens off`.
 - Images de base suivies par tag (`oven/bun:1.4-alpine`, `nginx-unprivileged:alpine-slim`), sans digest.
 

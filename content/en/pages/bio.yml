@@ -1,0 +1,95 @@
+# /bio page: link for the Instagram and LinkedIn bios, as bento cards.
+# Networks, activities, events, albums, figures (home.yml), e-mail and address come from their
+# own files: only the page's own text and photos live here.
+
+# Short addresses that lead straight to /bio
+aliases:
+  - liens
+  - links
+  - bento
+
+profile:
+  name: Efrei Para
+  description: Efrei’s skydiving club. Tandem, wind tunnel, AFF and freefall jumps, open to every student.
+  location: Villejuif
+  locationIcon: tabler:map-pin
+  logoIcon: efreipara:parachute
+  # Home figures shown under the profile (keys from home.yml › stats)
+  stats:
+    - members
+    - founded
+  # Main button under the profile
+  site:
+    label: Discover the website
+    icon: tabler:arrow-narrow-right
+
+# Large Instagram card: mosaic of 4 CDN photos
+instagram:
+  key: instagram
+  handle: '@efreipara'
+  action: Follow
+  photos:
+    - activites/carrousel/tandem-2
+    - activites/carrousel/soufflerie-1
+    - activites/carrousel/tandem-6
+    - activites/carrousel/soufflerie-4
+
+# Discord card, over two columns
+discord:
+  key: discord
+  handle: Club server
+  action: Join
+  text: News, outings and sign-ups, it all happens here.
+  # Labels of the server figures (/discord.json, reread every hour)
+  members:
+    one: member
+    other: members
+  online:
+    one: active
+    other: active
+
+links:
+  title: Club links
+
+event:
+  label: Next event
+
+join:
+  title: Join the club
+  description: Membership and board application
+  icon: tabler:user-plus
+  image: rejoindre/devenir-membre
+
+activities:
+  title: Our activities
+
+club:
+  title: The club
+  gallery:
+    title: Photo gallery
+    description: Our latest albums
+    icon: tabler:photo
+  email:
+    title: Write to us
+    action: Write
+    icon: tabler:mail
+  map:
+    title: Find us
+    description: Efrei, Villejuif
+    action: Directions
+    icon: tabler:map-pin
+  # Small networks, in order (keys from club.yml)
+  socials:
+    - key: linkedin
+      handle: Efrei Para
+      action: Follow
+    - key: github
+      handle: efreipara
+      action: View
+
+# Closing banner to the website
+site:
+  title: The whole club on efreipara.fr
+  description: Activities, gallery, documents and FAQ.
+  label: Visit the website
+  icon: tabler:arrow-narrow-right

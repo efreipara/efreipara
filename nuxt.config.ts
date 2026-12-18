@@ -2,7 +2,7 @@
 import { fileURLToPath } from 'node:url'
 import rehypeTargetBlank from './rehype-target-blank.mjs'
 import pkg from './package.json'
-import { activityShortcuts, allRedirectRoutes, siteBaseUrl } from './content.routes'
+import { activityShortcuts, allRedirectRoutes, bioAliases, siteBaseUrl } from './content.routes'
 import type { CustomRoutePages } from '@nuxtjs/i18n'
 import { DEFAULT_LOCALE, ENABLED_LOCALES, enabledLocalizedPaths } from './app/utils/locales'
 
@@ -230,24 +230,29 @@ export default defineNuxtConfig({
   },
 
   // Ancienne page À propos, retirée : l'adresse publique mène à l'accueil
-  // Raccourcis d'activité (/tandem) : arrivée directe sur la page, sans écran de redirection
+  // Raccourcis d'activité (/tandem) et adresses courtes de /bio (/liens) : arrivée directe sur la
+  // page, sans écran de redirection
   routeRules: {
     '/about': { redirect: '/' },
     ...Object.fromEntries(
       activityShortcuts().map((key) => [`/${key}`, { redirect: `/activites/${key}` }]),
     ),
+    ...Object.fromEntries(bioAliases().map((alias) => [`/${alias}`, { redirect: '/bio' }])),
   },
 
   // Une page en erreur est absente de la sortie sans faire échouer le build : relire le journal
   nitro: {
     prerender: {
       failOnError: false,
-      // Redirections, raccourcis et /llms.txt, sans lien entrant : le crawler ne les trouve pas seul.
+      // Redirections, raccourcis, /llms.txt et /discord.json, sans lien entrant : le crawler ne les
+      // trouve pas seul.
       routes: [
         ...allRedirectRoutes(),
         ...activityShortcuts().map((key) => `/${key}`),
+        ...bioAliases().map((alias) => `/${alias}`),
         '/about',
         '/llms.txt',
+        '/discord.json',
       ],
     },
   },

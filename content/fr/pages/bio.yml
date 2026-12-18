@@ -1,0 +1,95 @@
+# Page /bio : lien des bios Instagram et LinkedIn, en cartes façon bento.
+# Réseaux, activités, événements, albums, chiffres (home.yml), e-mail et adresse viennent
+# de leurs fichiers : ici, seulement le texte et les photos propres à la page.
+
+# Adresses courtes qui mènent directement à /bio
+aliases:
+  - liens
+  - links
+  - bento
+
+profile:
+  name: Efrei Para
+  description: Le club de parachutisme de l’Efrei. Tandem, soufflerie, PAC et OA, ouverts à tous les étudiants.
+  location: Villejuif
+  locationIcon: tabler:map-pin
+  logoIcon: efreipara:parachute
+  # Chiffres de l'accueil repris sous le profil (clés de home.yml › stats)
+  stats:
+    - members
+    - founded
+  # Bouton principal sous le profil
+  site:
+    label: Découvrir le site
+    icon: tabler:arrow-narrow-right
+
+# Grande carte Instagram : mosaïque de 4 photos du CDN
+instagram:
+  key: instagram
+  handle: '@efreipara'
+  action: Suivre
+  photos:
+    - activites/carrousel/tandem-2
+    - activites/carrousel/soufflerie-1
+    - activites/carrousel/tandem-6
+    - activites/carrousel/soufflerie-4
+
+# Carte Discord, sur deux colonnes
+discord:
+  key: discord
+  handle: Serveur du club
+  action: Rejoindre
+  text: Infos, sorties et inscriptions, tout se passe ici.
+  # Libellés des chiffres du serveur (/discord.json, relu toutes les heures)
+  members:
+    one: membre
+    other: membres
+  online:
+    one: actif
+    other: actifs
+
+links:
+  title: Liens du club
+
+event:
+  label: Prochain événement
+
+join:
+  title: Rejoins le club
+  description: Adhésion et candidature au bureau
+  icon: tabler:user-plus
+  image: rejoindre/devenir-membre
+
+activities:
+  title: Nos activités
+
+club:
+  title: Le club
+  gallery:
+    title: Galerie photos
+    description: Nos derniers albums
+    icon: tabler:photo
+  email:
+    title: Nous écrire
+    action: Écrire
+    icon: tabler:mail
+  map:
+    title: Nous trouver
+    description: Efrei, Villejuif
+    action: Itinéraire
+    icon: tabler:map-pin
+  # Petits réseaux, dans l'ordre (clés de club.yml)
+  socials:
+    - key: linkedin
+      handle: Efrei Para
+      action: Suivre
+    - key: github
+      handle: efreipara
+      action: Voir
+
+# Bannière de fin vers le site
+site:
+  title: Tout le club sur efreipara.fr
+  description: Activités, galerie, documents et FAQ.
+  label: Visiter le site
+  icon: tabler:arrow-narrow-right

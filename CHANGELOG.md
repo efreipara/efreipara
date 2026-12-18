@@ -2,6 +2,13 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.24.0 — 18 décembre 2026
+
+### Ajouts
+
+- Nouvelle page efreipara.fr/bio, à mettre en lien dans les bios Instagram et LinkedIn : en un coup d’œil, Instagram, le Discord avec son nombre de membres et de membres actifs (mis à jour toutes les heures), le prochain événement, l’adhésion, les quatre activités, la galerie, les contacts du club et un bouton vers le site.
+- Adresses courtes efreipara.fr/liens, /links et /bento, qui mènent directement à cette page.
+
 ## 1.23.4 — 4 décembre 2026
 
 ### Corrections

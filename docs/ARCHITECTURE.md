@@ -42,7 +42,7 @@ app/
 │   ├── css/main.css  # Tailwind + Nuxt UI, palette navy, couleurs, utilitaires, accessibilité
 │   ├── icons/        # collections d'icônes maison (efreipara, efrei, ifly, creativecommons, activite)
 │   └── images/       # avion.svg, qr.svg, main-hero.webp (affiche de la vidéo)
-├── components/       # rangés par zone : activite/, app/, header/, home/, legal/, redirect/, shared/
+├── components/       # rangés par zone : activite/, app/, bio/, header/, home/, legal/, redirect/, shared/
 ├── composables/      # useXxx.ts (contenu partagé, SEO, CDN, accessibilité…)
 ├── pages/            # routes (noms en français)
 ├── plugins/          # media-guard.client.ts : ni menu contextuel ni glisser sur img / video / picture ;
@@ -55,7 +55,7 @@ content/
     ├── global/       # données communes à plusieurs pages (navigation, SEO, CTA, partenaires, événement)
     └── pages/        # une source par page ; activites/ et legal/ en plusieurs fichiers
 content.schemas.ts    # source et schéma Zod de chaque collection (importés aussi par les tests)
-content.routes.ts     # routes de redirection et raccourcis d'activité lus dans le contenu (prérendu, tests)
+content.routes.ts     # routes de redirection, raccourcis d'activité, adresses courtes de /bio et invitation Discord lus dans le contenu (prérendu, image, tests)
 content.config.ts     # déclare une collection par langue et par source (home_fr…) à partir de content.schemas.ts
 nuxt.config.ts        # modules, icônes, polices, Content, Plausible, prérendu, minification
 rehype-target-blank.mjs  # plugin Markdown : liens externes en nouvel onglet
@@ -63,6 +63,7 @@ public/               # polices, favicon, icône tactile, robots.txt, images Ope
 nginx/                # templates de configuration (serveur, en-têtes de sécurité)
 tests/                # unit/ et content/ (Vitest), e2e/ (Playwright) : voir TESTING.md
 scripts/cdn-build.ts  # médias du CDN : originaux de cdn/sources/ → cdn/dist/ (CONTENT.md)
+scripts/discord-invite.ts  # code de l'invitation Discord, écrit au build de l'image (Conteneurisation)
 scripts/install-skills.sh  # skills Claude Code, à des commits épinglés, dans .claude/ (ignoré par git)
 cdn/                  # originaux et fichiers générés pour le CDN, ignoré par git
 .mcp.json             # serveurs MCP du projet (Playwright sur Brave, pour Claude Code)
@@ -76,6 +77,7 @@ Nuxt importe les composants automatiquement en préfixant le nom du dossier : `c
 
 - `app/` : cadre de toutes les pages (en-tête, pied, bannière d'événement).
 - `activite/` : sections d'une page d'activité, assemblées par `ActivitePage`.
+- `bio/` : cartes de `/bio` (`BioTile`, `BioInstagramTile`, `BioDiscordTile`, `BioEventTile`, `BioPhotoTile`, `BioGalleryTile`).
 - `legal/`, `redirect/` : rendu des routes servies par `pages/[slug].vue`.
 - `shared/` : blocs réutilisés par plusieurs pages.
 
@@ -88,24 +90,25 @@ Nuxt importe les composants automatiquement en préfixant le nom du dossier : `c
 | `pages/activites/[activite].vue`                                                | `/activites/oa`, `/tandem`, `/soufflerie`, `/pac` (`validate` : `isActivity`, autre clé → 404)                                                                                                              |
 | `pages/[slug].vue`                                                              | page légale dont le `path` vaut `/<slug>` (`LegalPage`), sinon redirection décrite par le contenu (`RedirectPage` : réseau de `redirects.yml › socials`, ou option de `rejoindre.yml`) ; autre valeur → 404 |
 | `pages/galerie.vue`, `documents.vue`, `faq.vue`, `rejoindre.vue`, `contact.vue` | page du même nom                                                                                                                                                                                            |
-| `pages/qr.vue`                                                                  | `/qr`, sans layout (`definePageMeta({ layout: false })`) : `app.vue` masque bannière, en-tête et pied via `useLayout()`                                                                                     |
+| `pages/qr.vue`, `pages/bio.vue`                                                 | `/qr` et `/bio`, sans layout (`definePageMeta({ layout: false })`) : `app.vue` masque bannière, en-tête et pied via `useLayout()`                                                                           |
 
 ### Composables
 
-| Composable                           | Rôle                                                                                                                                                                                                    |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `useT`, `useContentData`             | (`useT.ts`) lecture d'une collection dans la langue courante ([Chargement du contenu](#chargement-du-contenu)) ; types `ContentName`, `ContentItem<'legal'>`                                            |
-| `useNavigation`                      | Collection `navigation` : liens de l'en-tête (triés par `header`), du pied, accessibilité                                                                                                               |
-| `usePartners`                        | Collection `partners`, filtre par activité                                                                                                                                                              |
-| `useActivities`, `useUpcomingEvents` | (`useActivities.ts`) activités dans l'ordre (menu, icône, libellés, `byKey`, `getIcon`, `getGalleryLabel`) ; événements à venir, triés, d'une activité si demandé (bannière, accueil, pages d'activité) |
-| `useLabels`                          | Collection `labels` : libellés des composants communs (`labels.banner.close`)                                                                                                                           |
-| `useClub`                            | Collection `club` : coordonnées (`club.email`), réseaux (`getSocial(key)`), liens d'itinéraire (`maps`), dépôt GitHub                                                                                   |
-| `useSeo`                             | Métadonnées d'une page depuis `seo.yml`                                                                                                                                                                 |
-| `useCdnAsset`                        | `buildCdnUrl(chemin)` : adresse complète sur le CDN (appelle `resolveCdnUrl` avec la config) ; `cdnImage(base, emplacement)` : `src`, `srcset`, `sizes` d'une photo                                     |
-| `useCategoryColor`                   | Classes Tailwind d'une couleur de catégorie (Documents, FAQ)                                                                                                                                            |
-| `useAccessibility`                   | Options d'accessibilité : état partagé, `localStorage`, classes sur `<html>`                                                                                                                            |
-| `useSeason`                          | Collection `seasons` : saison en cours d'après la date du navigateur, connue seulement une fois la page montée (aucune au prérendu) ; décor et case du menu d'accessibilité                             |
-| `useSmoothScroll`                    | `scrollToId(id, { focus })` : défilement doux interruptible, immédiat avec « réduire les animations », focus sur la cible en option (pastilles de catégories, sommaire et titres des pages légales)     |
+| Composable                           | Rôle                                                                                                                                                                                                                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useT`, `useContentData`             | (`useT.ts`) lecture d'une collection dans la langue courante ([Chargement du contenu](#chargement-du-contenu)) ; types `ContentName`, `ContentItem<'legal'>`                                                                                                          |
+| `useNavigation`                      | Collection `navigation` : liens de l'en-tête (triés par `header`), du pied, accessibilité                                                                                                                                                                             |
+| `usePartners`                        | Collection `partners`, filtre par activité                                                                                                                                                                                                                            |
+| `useActivities`, `useUpcomingEvents` | (`useActivities.ts`) activités dans l'ordre (menu, icône, libellés, `byKey`, `getIcon`, `getGalleryLabel`) ; événements à venir, triés, d'une activité si demandé (bannière, accueil, pages d'activité)                                                               |
+| `useLabels`                          | Collection `labels` : libellés des composants communs (`labels.banner.close`)                                                                                                                                                                                         |
+| `useClub`                            | Collection `club` : coordonnées (`club.email`), réseaux (`getSocial(key)`), liens d'itinéraire (`maps`), dépôt GitHub                                                                                                                                                 |
+| `useDiscordCounts`                   | Membres et membres en ligne du serveur Discord (`/bio`) : `/discord.json` lu au prérendu (payload), puis relu dans le navigateur, où le conteneur le réécrit toutes les heures ; `null` sans chiffres valides ([SECURITY.md](SECURITY.md#4-csp-et-origines-externes)) |
+| `useSeo`                             | Métadonnées d'une page depuis `seo.yml`                                                                                                                                                                                                                               |
+| `useCdnAsset`                        | `buildCdnUrl(chemin)` : adresse complète sur le CDN (appelle `resolveCdnUrl` avec la config) ; `cdnImage(base, emplacement)` : `src`, `srcset`, `sizes` d'une photo                                                                                                   |
+| `useCategoryColor`                   | Classes Tailwind d'une couleur de catégorie (Documents, FAQ)                                                                                                                                                                                                          |
+| `useAccessibility`                   | Options d'accessibilité : état partagé, `localStorage`, classes sur `<html>`                                                                                                                                                                                          |
+| `useSeason`                          | Collection `seasons` : saison en cours d'après la date du navigateur, connue seulement une fois la page montée (aucune au prérendu) ; décor et case du menu d'accessibilité                                                                                           |
+| `useSmoothScroll`                    | `scrollToId(id, { focus })` : défilement doux interruptible, immédiat avec « réduire les animations », focus sur la cible en option (pastilles de catégories, sommaire et titres des pages légales)                                                                   |
 
 Les clés d'activité sont écrites une seule fois : `ACTIVITY_KEYS` (`utils/activities.ts`, dans l'ordre d'affichage), d'où découlent le type `ActivityType`, `isActivity`, les enums de `content.schemas.ts` et les tests. Tout ce qui décrit une activité (libellés, icône, menu, carte d'accueil, section de `/activites`) est dans son fichier de contenu ; `useActivities` les lit et les trie (`orderActivities`). Ajouter une activité : voir [CONTENT.md](CONTENT.md#ajouter-une-activité).
 
@@ -129,6 +132,7 @@ Les règles qui méritent un test vivent dans `app/utils/`, sans dépendance à 
 | `gallery.ts`        | `galleryTypes`, `filterGallery`, `hasGalleryHeroLayout`, `galleryFallbackPath`                                                                                                                                                                                                                         | galerie                                                                                                   |
 | `labels.ts`         | `fillLabel`, `countLabel`                                                                                                                                                                                                                                                                              | composants qui affichent un libellé du contenu                                                            |
 | `contact.ts`        | `mapUrls`                                                                                                                                                                                                                                                                                              | `useClub`                                                                                                 |
+| `discord.ts`        | `discordInviteCode`, `discordInviteApi`, `discordInviteCounts` (code d'une invitation tiré de son adresse, seuls nombres gardés de la réponse de Discord), `parseDiscordCounts` (fichier `/discord.json`)                                                                                              | `server/routes/discord.json.ts`, `useDiscordCounts`                                                       |
 | `navigation.ts`     | `sortHeaderLinks`                                                                                                                                                                                                                                                                                      | `useNavigation`                                                                                           |
 | `activities.ts`     | `ACTIVITY_KEYS`, `isActivity`, `orderActivities`, `activityStem`, `adjacentActivities`, `ACTIVITY_CSS_VAR`, `activityColor`, `activityTint`, `activityClass`                                                                                                                                           | `useActivities`, `ActiviteHero`, tout composant teinté par activité                                       |
 | `category-color.ts` | `categoryColorClasses`, `categoryTextClass`                                                                                                                                                                                                                                                            | `useCategoryColor`                                                                                        |
@@ -145,7 +149,7 @@ Une chaîne écrite dans `app/` est lue par Tailwind comme une classe potentiell
 - **Texte principal d'une page ou d'un composant** : `const { t } = await useT('<collection>')`, puis `t.hero.title` dans le script comme dans le template (`t` relit les données à chaque accès, sans `.value`). Les sources secondaires gardent un nom parlant : `labels` (`useLabels`), `club` (`useClub`), ou `const { data: galerie } = await useContentData('galerie')` quand il faut la ref (liste, donnée facultative).
 - Requête autre que `.first()` : option `query`, qui reçoit la collection et la langue : `.where('stem', '=', activityStem(clé, langue))` pour une activité, `.path('/<slug>')` pour une page légale (source au préfixe `/`), `.select(…).all()` pour la liste des activités. Au `generate`, la requête s'exécute pendant le prérendu et le résultat est écrit dans le payload de la page ; dans le navigateur, une navigation interne relit les données sous `/__nuxt_content/`.
 - **Une clé = une requête** : la clé `useAsyncData` est le nom de la collection (ou l'option `key`) suffixé par la langue (`contentKey` : `home-fr`). Deux appels avec la même clé partagent le même résultat (`rejoindre` est lu par la page et par les redirections, `galerie` par la galerie et par les derniers albums de l'accueil, `seo` par `useSeo`, `HomeHero`, Documents et le plugin des goals). Ne jamais réutiliser une clé pour une autre requête.
-- Les clés en place (avant le suffixe de langue) : `seo`, `navigation`, `club`, `labels`, `partners`, `events`, `seasons`, `qr`, `cta`, `home`, `galerie`, `documents`, `faq`, `contact`, `rejoindre`, `redirects`, `activites-index`, `activites` (liste commune : menu, icônes, libellés), `home-activites` (cartes de l'accueil), `activites-sections` (sections de `/activites`), la clé de l'activité (`tandem`…) et `legal-<slug>` pour une page légale.
+- Les clés en place (avant le suffixe de langue) : `seo`, `navigation`, `club`, `labels`, `partners`, `events`, `seasons`, `qr`, `bio`, `cta`, `home`, `galerie`, `documents`, `faq`, `contact`, `rejoindre`, `redirects`, `activites-index`, `activites` (liste commune : menu, icônes, libellés), `home-activites` (cartes de l'accueil), `activites-sections` (sections de `/activites`), la clé de l'activité (`tandem`…) et `legal-<slug>` pour une page légale.
 - Un composable qui en appelle un autre lance les deux requêtes ensemble (`Promise.all`) : appelé après un `await`, un composable perd le contexte Nuxt (erreur E1001). Il appelle aussi `useState`, `onMounted` et les autres fonctions liées au composant **avant** son premier `await`. Dans un `<script setup>`, les `await` successifs restent sûrs.
 - Date du jour des événements (`useUpcomingEvents`) : un `useState('events-today')` prend la date du `generate`, écrite dans le payload, si bien que le prérendu et l'hydratation affichent les mêmes événements ; `onMounted` la remplace par celle du navigateur, et un événement passé depuis la dernière publication disparaît sans nouveau `generate`. La bannière, rendue seulement dans le navigateur, utilise directement cette date.
 - Nuxt Content **ne valide pas** les données contre le schéma : il les enregistre telles quelles (un nombre reste un nombre là où le schéma attend du texte). Le schéma sert aux types et aux colonnes SQL ; la validation est faite par les tests de contenu ([TESTING.md](TESTING.md)).
@@ -204,8 +208,10 @@ Une chaîne écrite dans `app/` est lue par Tailwind comme une classe potentiell
 
 - `bun run generate` prérend toutes les pages trouvées en suivant les liens, plus les redirections, qu'aucun lien n'atteint : `nitro.prerender.routes` les reçoit de `redirectRoutes()` (`content.routes.ts`), qui lit `redirects.yml › socials` et les options de `rejoindre.yml`. Une redirection ajoutée au contenu est donc prérendue sans toucher au code ; une autre page sans lien entrant s'ajoute à cette liste.
 - `/llms.txt` n'a pas de lien entrant : il est ajouté à `nitro.prerender.routes` et écrit en fichier dans la sortie.
+- `/discord.json` (`server/routes/discord.json.ts`) de même : nombres de membres et de membres en ligne du serveur Discord au moment du build (`null` si Discord ne répond pas), rien d'autre.
 - `/about` (ancienne page À propos) est redirigée vers l'accueil par `routeRules` ; prérendue (`nitro.prerender.routes`), elle devient une page `meta refresh`.
 - Raccourcis d'activité : `activityShortcuts()` (`content.routes.ts`) lit les fichiers de `content/<langue par défaut>/pages/activites/` ; chaque clé donne une `routeRules` `/<clé>` → `/activites/<clé>`, ajoutée à `nitro.prerender.routes` et prérendue comme `/about` (`meta refresh` à 0 s, sans écran de redirection).
+- Adresses courtes de `/bio` : `bioAliases()` (`content.routes.ts`) lit `aliases` de `bio.yml` ; chacune donne une `routeRules` `/<alias>` → `/bio`, prérendue de la même façon.
 - `failOnError: false` : une page en erreur est absente de la sortie sans faire échouer le build ; relire le journal du `generate` ([TESTING.md](TESTING.md)).
 - Sortie dans `.output/public` (lien `dist`).
 - Le numéro de version du pied de page vient de `package.json`, lu au build dans `nuxt.config.ts` (`appConfig.version`) : seule cette chaîne est embarquée dans le site.
@@ -218,6 +224,8 @@ Une chaîne écrite dans `app/` est lue par Tailwind comme une classe potentiell
 
 - **Étape build** : `oven/bun:1.4-alpine`, `bun install --frozen-lockfile`, build args `CDN_URL`, `PLAUSIBLE_URL`, `PLAUSIBLE_DOMAIN` passés en variables d'environnement, puis `bun run generate`.
 - **Étape service** : `nginxinc/nginx-unprivileged:alpine-slim`, utilisateur `101`, port **8080**. Les templates `nginx/*.conf.template` sont copiés dans `/etc/nginx/templates/` : au démarrage, l'image remplace `${CDN_URL}` et `${PLAUSIBLE_URL}` (gardés en `ENV`) et écrit le résultat dans `conf.d/`. Seul `.output/public` est copié dans la racine web. `HEALTHCHECK` : `wget` sur `/` toutes les 30 s.
+- Après `generate`, `scripts/discord-invite.ts` écrit le code de l'invitation Discord de `club.yml` (`discordInvite`, `content.routes.ts`) ; l'image le copie dans `/etc/efreipara/discord-invite`, hors du site servi.
+- `nginx/discord-counts.sh` est copié dans `/docker-entrypoint.d/` (exécutable) : l'entrypoint le lance avant nginx, sous l'utilisateur 101. En arrière-plan, il relit toutes les heures les chiffres de cette invitation et écrit `/tmp/discord/discord.json` (les deux nombres), sans rien écrire s'il n'a pas de réponse.
 - `.dockerignore` exclut git, dépendances, sorties de build, rapports de test et d'audit, fichiers Claude Code, `assets/` (bannière du README) et `cdn/` (médias du CDN). `.env`, `.env.*` (sauf `.env.example`), journaux et `.DS_Store` sont exclus à toute profondeur (`**/`).
 - `bun run docker:build` construit l'image en local à partir du `.env`, chargé par `set -a && . ./.env` (commentaires acceptés).
 
@@ -225,14 +233,15 @@ Une chaîne écrite dans `app/` est lue par Tailwind comme une classe potentiell
 
 `default.conf.template` :
 
-| Chemin                            | Cache                                                         |
-| --------------------------------- | ------------------------------------------------------------- |
-| `/_nuxt/builds/` (noms stables)   | `no-cache` (manifeste de version)                             |
-| `/_nuxt/` (noms hachés)           | `public, max-age=31536000, immutable`                         |
-| `/__nuxt_content/` (noms stables) | `no-cache`                                                    |
-| polices `.woff` / `.woff2`        | `public, max-age=31536000, immutable` (renommer pour changer) |
-| autres fichiers statiques         | `public, max-age=3600`                                        |
-| pages HTML (`/`)                  | `no-cache`, `try_files $uri $uri/index.html $uri.html =404`   |
+| Chemin                            | Cache                                                                       |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| `/_nuxt/builds/` (noms stables)   | `no-cache` (manifeste de version)                                           |
+| `/_nuxt/` (noms hachés)           | `public, max-age=31536000, immutable`                                       |
+| `/__nuxt_content/` (noms stables) | `no-cache`                                                                  |
+| `/discord.json`                   | `no-cache` ; `/tmp/discord/discord.json` du conteneur, sinon celui du build |
+| polices `.woff` / `.woff2`        | `public, max-age=31536000, immutable` (renommer pour changer)               |
+| autres fichiers statiques         | `public, max-age=3600`                                                      |
+| pages HTML (`/`)                  | `no-cache`, `try_files $uri $uri/index.html $uri.html =404`                 |
 
 - Vraie 404 : `error_page 404 /404.html` ; un 403 est rendu comme une 404. Les chemins commençant par `.` sont refusés, avant toute autre règle.
 - gzip activé, `server_tokens off`. Redirections de dossier relatives (`absolute_redirect off`, `port_in_redirect off`) : elles ne reprennent ni l'hôte demandé ni le port 8080.

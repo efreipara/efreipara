@@ -30,15 +30,19 @@ about:
       Nous organisons des **sauts en tandem**, des **baptêmes en soufflerie** et des **sauts en OA** tout au long de l’année.
     - 'Notre objectif : rendre le parachutisme accessible aux étudiants dans un cadre sécurisé et convivial, sans expérience préalable requise.'
 
-# Chiffres sous la présentation ; le nombre en tête de title est animé, le reste est un suffixe
+# Chiffres sous la présentation ; le nombre en tête de title est animé, le reste est un suffixe.
+# `key` : nom du chiffre, pour le reprendre ailleurs (/bio)
 stats:
-  - title: 100+
+  - key: members
+    title: 100+
     description: Membres actifs sur Discord
     icon: tabler:users
-  - title: '4'
+  - key: activities
+    title: '4'
     description: Activités proposées
     icon: tabler:parachute
-  - title: '2016'
+  - key: founded
+    title: '2016'
     description: Année de création du club
     icon: tabler:calendar
 

@@ -46,6 +46,21 @@ server {
         access_log off;
     }
 
+    # Chiffres Discord de /bio : fichier réécrit toutes les heures par le conteneur
+    # (nginx/discord-counts.sh), sinon celui du build
+    location = /discord.json {
+        include /etc/nginx/conf.d/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        root /tmp/discord;
+        try_files /discord.json @discord-build;
+    }
+
+    location @discord-build {
+        include /etc/nginx/conf.d/security-headers.conf;
+        add_header Cache-Control "no-cache" always;
+        try_files /discord.json =404;
+    }
+
     # Contenu du site sous nom stable : doit se revalider à chaque publication
     location ~* ^/__nuxt_content/ {
         include /etc/nginx/conf.d/security-headers.conf;

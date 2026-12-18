@@ -128,8 +128,8 @@ test.describe('goals Plausible', () => {
         await page.locator('header nav a[href="/activites/tandem"]').waitFor()
       }
       await add()
-      // Cartes d'événements (accueil, pages d'activité), présentes seulement avant un événement
-      if (path === '/' || path.startsWith('/activites/'))
+      // Cartes d'événements (accueil, pages d'activité, /bio), présentes seulement avant un événement
+      if (path === '/' || path === '/bio' || path.startsWith('/activites/'))
         names.add(goalName(pageGoalName(path, await page.title(), seo), labels.events.register))
     }
 
