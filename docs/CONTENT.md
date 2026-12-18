@@ -43,7 +43,7 @@ Les sources sont relatives au dossier de la langue (`global/seo.yml` = `content/
 | `contact`        | data | `pages/contact.yml`                   | `/contact`                                                                                                          |
 | `redirects`      | data | `pages/redirects.yml`                 | pages de redirection                                                                                                |
 | `qr`             | data | `pages/qr.yml`                        | `/qr`                                                                                                               |
-| `bio`            | data | `pages/bio.yml`                       | `/bio`, `/liens`, `/links`, `/bento`                                                                                |
+| `bio`            | data | `pages/bio.yml`                       | `/bio` et ses adresses courtes (`aliases`)                                                                          |
 | `legal`          | page | `pages/legal/<slug>.md` (préfixe `/`) | `/mentions-legales`, `/reglement`, `/rgpd`                                                                          |
 
 ### Points notables par collection

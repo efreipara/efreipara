@@ -5,7 +5,10 @@
 # Adresses courtes qui mènent directement à /bio
 aliases:
   - liens
+  - lien
   - links
+  - link
+  - linktree
   - bento
 
 profile:

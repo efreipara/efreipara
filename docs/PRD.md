@@ -155,7 +155,7 @@ Page autonome, sans en-tête ni pied de page, à mettre en lien dans les bios In
 - « Le club » : la galerie en grande carte (photos des quatre derniers albums), puis l'e-mail du club, l'itinéraire vers l'Efrei (Google Maps), LinkedIn et GitHub en petites cartes, chacune avec sa pastille d'action (« Écrire », « Itinéraire », « Suivre », « Voir »).
 - Bannière de fin bleu nuit « Tout le club sur efreipara.fr », avec le bouton « Visiter le site ».
 
-`/liens`, `/links` et `/bento` mènent directement à `/bio`, sans écran de redirection.
+`/liens`, `/lien`, `/links`, `/link`, `/linktree` et `/bento` mènent directement à `/bio`, sans écran de redirection.
 
 ### Pages légales — `/mentions-legales`, `/reglement`, `/rgpd`
 
