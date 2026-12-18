@@ -301,7 +301,7 @@ export const collections = {
       address: z.string(),
       maintainerEmail: z.string().email(),
       socials: z.array(
-        z.object({ key: z.string(), name: z.string(), icon: z.string(), url: z.string().url() }),
+        z.object({ key: z.string(), name: z.string(), icon: z.string(), url: href }),
       ),
       github: z.object({ repo: z.string().url(), issues: z.string().url() }),
     }),

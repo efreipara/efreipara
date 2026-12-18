@@ -9,6 +9,10 @@ Historique des versions du site Efrei Para. Le projet suit le [versionnage séma
 - Nouvelle page efreipara.fr/bio, à mettre en lien dans les bios Instagram et LinkedIn : en un coup d’œil, Instagram, le Discord avec son nombre de membres et de membres actifs (mis à jour toutes les heures), le prochain événement, l’adhésion, les quatre activités, la galerie, les contacts du club et un bouton vers le site.
 - Adresses courtes efreipara.fr/liens, /links et /bento, qui mènent directement à cette page.
 
+### Modifications
+
+- Dans le pied de page, le menu mobile et la page Contact, le lien Bento mène désormais à cette nouvelle page, dans le même onglet.
+
 ## 1.23.4 — 4 décembre 2026
 
 ### Corrections

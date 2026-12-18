@@ -15,7 +15,6 @@ Bio › LinkedIn
 Bio › Nous écrire
 Bio › Nous trouver
 Contact › Apple Plans
-Contact › Bento
 Contact › Contacter par e-mail
 Contact › Discord
 Contact › Envoyer un e-mail
@@ -41,8 +40,6 @@ FAQ › Instagram
 FAQ › Rejoindre notre Discord
 FAQ › Suivre sur Instagram
 FAQ › Voir les contre-indications (FFP)
-Footer › Bento
-Footer › Bento Efrei Para
 Footer › CC BY-NC 4.0 (sauf mention contraire)
 Footer › Discord
 Footer › Discord Efrei Para
@@ -57,7 +54,6 @@ Footer › LinkedIn Efrei Para
 Footer › MIT
 Footer › Statut du site
 Formation PAC › Inscription
-Header › Bento Efrei Para
 Header › Discord Efrei Para
 Header › GitHub Efrei Para
 Header › Instagram Efrei Para

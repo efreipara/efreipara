@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sortHeaderLinks } from '../../app/utils/navigation'
+import { linkTarget, sortHeaderLinks } from '../../app/utils/navigation'
 
 describe('sortHeaderLinks', () => {
   it('ne garde que les pages qui ont un champ header, triées par sa valeur', () => {
@@ -19,5 +19,13 @@ describe('sortHeaderLinks', () => {
 
   it('accepte une liste vide', () => {
     expect(sortHeaderLinks([])).toEqual([])
+  })
+})
+
+describe('linkTarget', () => {
+  it('ouvre un nouvel onglet seulement pour un lien qui quitte le site', () => {
+    expect(linkTarget('https://discord.gg/mYKagj9XR3')).toBe('_blank')
+    expect(linkTarget('mailto:efrei-para@groupe-efrei.net')).toBe('_blank')
+    expect(linkTarget('/bio')).toBeUndefined()
   })
 })
