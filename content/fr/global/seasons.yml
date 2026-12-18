@@ -4,7 +4,7 @@
 items:
   - key: hiver
     start: '12-01'
-    end: '12-31'
+    end: '01-15'
     icon: tabler:snowflake
     count: 36
     # Couleur des icônes en clair et en sombre (CSS)

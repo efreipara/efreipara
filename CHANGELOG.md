@@ -2,6 +2,12 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.25.0 — 18 décembre 2026
+
+### Modifications
+
+- Les flocons de neige qui tombent sur le site restent jusqu’au 15 janvier, au lieu de s’arrêter le 31 décembre.
+
 ## 1.24.1 — 18 décembre 2026
 
 ### Corrections
