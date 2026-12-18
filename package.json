@@ -1,6 +1,6 @@
 {
   "name": "efreipara",
-  "version": "1.24.0",
+  "version": "1.24.1",
   "type": "module",
   "private": true,
   "scripts": {
@@ -24,38 +24,38 @@
     "docker:build": "set -a && . ./.env && set +a && docker build --build-arg CDN_URL --build-arg PLAUSIBLE_URL --build-arg PLAUSIBLE_DOMAIN -t efreipara ."
   },
   "dependencies": {
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.5"
   },
   "//typescript": "typescript bloqué en 6.0.x : typescript-eslint ne supporte pas encore TS 7.",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@iconify-json/simple-icons": "^1.2.105",
-    "@iconify-json/tabler": "^1.2.49",
+    "@iconify-json/simple-icons": "^1.2.107",
+    "@iconify-json/tabler": "^1.2.52",
     "@libsql/client": "^0.18.0",
     "@nuxt/content": "^3.17.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.2",
-    "@nuxt/icon": "^2.6.4",
-    "@nuxt/ui": "^4.13.1",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/ui": "^4.13.3",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/plausible": "^5.0.0",
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
     "nuxt": "^4.7.1",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "unist-util-visit": "^5.2.0",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14",
+    "vue-tsc": "^3.4.3",
     "yaml": "^2.9.1"
   },
-  "//overrides": "zod 4, minimatch 11, tar 8 et ws 8.23 forcés pour les failles GHSA-mrhx-c7xc-m3w5, GHSA-g3hv-75wg-m249, GHSA-25mm-r35j-6hgm (et suivantes de node-tar) et GHSA-37g9-w4hg-h9qr : à retirer quand @nuxt/content dépendra de zod 4 et de ws 8.23, archiver de readdir-glob 4 et @mapbox/node-pre-gyp de tar 8.",
+  "//overrides": "zod 4, minimatch 11, tar 8 et ws 8.23 forcés pour les failles GHSA-mrhx-c7xc-m3w5, GHSA-g3hv-75wg-m249, GHSA-3924-r96c-gp9w, GHSA-25mm-r35j-6hgm (et suivantes de node-tar) et GHSA-37g9-w4hg-h9qr : à retirer quand @nuxt/content dépendra de zod 4 et de ws 8.23, archiver de readdir-glob 4 et @mapbox/node-pre-gyp de tar 8.",
   "overrides": {
-    "minimatch": "^11.0.9",
+    "minimatch": "^11.0.18",
     "tar": "^8.1.2",
     "ws": "^8.23.1",
     "zod": "^4.6.7"
