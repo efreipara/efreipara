@@ -3,6 +3,23 @@
   const { features } = useAccessibility()
 
   const show = computed(() => !!season.value && features.value.seasonal)
+
+  // Bandes d'un écran empilées sur toute la page : une page qui grandit en ajoute
+  // sans déplacer les icônes déjà en vol. Plafond pour rester léger sur une longue page.
+  const MAX_BANDS = 8
+  const pageHeight = ref(0)
+  const bands = ref(1)
+  let observer: ResizeObserver | undefined
+
+  onMounted(() => {
+    // Hauteur de body : le décor, en position absolue, n'y compte pas
+    observer = new ResizeObserver(() => {
+      pageHeight.value = document.body.offsetHeight
+      bands.value = Math.min(MAX_BANDS, Math.max(1, Math.ceil(pageHeight.value / innerHeight)))
+    })
+    observer.observe(document.body)
+  })
+  onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
@@ -16,11 +33,14 @@
     >
       <div
         v-if="show && season"
-        class="seasonal-decor pointer-events-none fixed inset-0 z-40 motion-reduce:hidden print:hidden"
+        class="seasonal-decor pointer-events-none absolute inset-x-0 top-0 z-40 overflow-hidden motion-reduce:hidden print:hidden"
+        :style="{ height: `${pageHeight}px` }"
         :data-season="season.key"
       >
         <SharedParachuteBg
-          fixed
+          v-for="band in bands"
+          :key="band"
+          :band="band - 1"
           class="opacity-70"
           :icon="season.icon"
           :count="season.count"

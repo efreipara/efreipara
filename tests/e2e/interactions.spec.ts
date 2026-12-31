@@ -54,6 +54,26 @@ test.describe('thème et accessibilité', () => {
     await expect(html).not.toHaveClass(/\bdark\b/)
   })
 
+  test('système en sombre : le bouton propose le mode clair', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await gotoReady(page, '/')
+    const html = page.locator('html')
+    await expect(html).toHaveClass(/\bdark\b/)
+    await visible(page, page.getByRole('button', { name: 'Passer en mode clair' })).click()
+    await expect(html).not.toHaveClass(/\bdark\b/)
+  })
+
+  test('système en sombre : les parachutes du bloc d’appel prennent leur couleur sombre', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await gotoReady(page, '/')
+    // Bloc « Nous rejoindre » ; le décor de saison, hors de main, est à part
+    const parachutes = page.getByRole('main').locator('.parachute-bg')
+    await expect(parachutes).toHaveCount(1)
+    await expect(parachutes).toHaveAttribute('style', /--drop-color:\s*rgb\(255 255 255/)
+  })
+
   test('les options d’accessibilité s’appliquent et restent après rechargement', async ({
     page,
   }) => {
@@ -91,8 +111,11 @@ test.describe('décorations de saison', () => {
     await gotoReady(page, '/')
     const decor = page.locator('.seasonal-decor')
     await expect(decor).toHaveAttribute('data-season', winter.key)
-    await expect(decor.locator('.drop')).toHaveCount(winter.count)
-    await expect(decor.locator('.parachute-bg')).toHaveAttribute('aria-hidden', 'true')
+    // count icônes par bande d'un écran de haut
+    const bands = decor.locator('.parachute-bg')
+    await expect(bands.first()).toBeAttached()
+    await expect(decor.locator('.drop')).toHaveCount(winter.count * (await bands.count()))
+    for (const band of await bands.all()) await expect(band).toHaveAttribute('aria-hidden', 'true')
 
     const menuButton = visible(page, page.getByRole('button', { name: accessibilityMenu }))
     await menuButton.click()
@@ -111,6 +134,41 @@ test.describe('décorations de saison', () => {
       'false',
     )
     await expect(page.locator('.seasonal-decor')).toHaveCount(0)
+  })
+
+  test('la neige couvre toute la page et défile avec elle', async ({ page }) => {
+    await gotoReady(page, '/faq')
+    const decor = page.locator('.seasonal-decor')
+    await expect(decor.locator('.drop').first()).toBeAttached()
+    const { pageHeight, viewport, bands, scrollHeight } = await page.evaluate(() => ({
+      pageHeight: document.body.offsetHeight,
+      viewport: innerHeight,
+      bands: document.querySelectorAll('.seasonal-decor .parachute-bg').length,
+      scrollHeight: document.documentElement.scrollHeight,
+    }))
+    expect(bands).toBe(Math.min(8, Math.ceil(pageHeight / viewport)))
+    expect(bands).toBeGreaterThan(1)
+    // Le décor ne rallonge pas la page
+    expect(scrollHeight).toBe(pageHeight)
+
+    // Une icône qui attend son départ ne se voit pas (pas de ligne en haut d'une bande)
+    const waiting = await decor.locator('.drop').evaluateAll((drops) =>
+      drops
+        .filter((drop) => {
+          const effect = drop.getAnimations()[0]?.effect
+          return (
+            !!effect && Number(effect.getComputedTiming().localTime) < effect.getTiming().delay!
+          )
+        })
+        .map((drop) => getComputedStyle(drop).opacity),
+    )
+    expect(waiting.length).toBeGreaterThan(0)
+    expect(new Set(waiting)).toEqual(new Set(['0']))
+
+    const top = async () => (await decor.boundingBox())!.y
+    const before = await top()
+    await page.evaluate((y) => scrollTo(0, y), viewport)
+    await expect.poll(top).toBeLessThan(before - viewport / 2)
   })
 
   test('les clics traversent la neige', async ({ page }) => {
@@ -208,6 +266,25 @@ test.describe('pages légales', () => {
       .toBe(true)
     expect(new URL(page.url()).hash).toBe('')
   })
+
+  test('le défilement attend le repli du menu, même sur un téléphone lent', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'menu repliable sur téléphone seulement')
+    await gotoReady(page, '/rgpd')
+    await openMobileToc(page)
+    await page.addStyleTag({
+      content: '[data-slot="content"][data-state="closed"] { animation-duration: 1s !important }',
+    })
+    await tocLink(page).click()
+    await expect
+      .poll(async () => {
+        const { top, header } = await sectionTop(page)
+        return top >= header && top < header + 120
+      })
+      .toBe(true)
+  })
 })
 
 test.describe('réduire les animations', () => {
@@ -255,7 +332,7 @@ test.describe('réduire les animations', () => {
       route.fulfill({ contentType: 'image/png', body: pixel }),
     )
     await gotoReady(page, '/activites/tandem')
-    const container = page.locator('[aria-roledescription="carousel"] [data-slot="container"]')
+    const container = page.locator('[aria-roledescription="carrousel"] [data-slot="container"]')
     test.skip((await container.count()) === 0, 'pas de carrousel : CDN_URL vide au build')
 
     const position = () => container.evaluate((el) => getComputedStyle(el).transform)
@@ -398,7 +475,7 @@ test.describe('activités', () => {
 
     // OA n'a pas de photos de carrousel (imageCount: 0)
     await gotoReady(page, '/activites/oa')
-    await expect(page.locator('[aria-roledescription="carousel"]')).toHaveCount(0)
+    await expect(page.locator('[aria-roledescription="carrousel"]')).toHaveCount(0)
   })
 })
 

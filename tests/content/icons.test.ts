@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, globSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { allContentFiles, readContent, root, walk } from './helpers'
 
 // Toutes les icônes sont embarquées au build (fallbackToApi: false) : une icône inconnue

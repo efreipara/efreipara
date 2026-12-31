@@ -6,9 +6,16 @@
   const colorMode = useColorMode()
   const appConfig = useAppConfig()
 
+  // Le HTML prérendu est en clair et l'hydratation ne corrige pas les attributs : le vrai mode
+  // n'est lu qu'une fois monté, pour que Vue mette à jour libellé et icône.
+  const mounted = ref(false)
+  onMounted(() => {
+    mounted.value = true
+  })
+
   const isDark = computed({
     get() {
-      return colorMode.value === 'dark'
+      return mounted.value && colorMode.value === 'dark'
     },
     set(_isDark) {
       colorMode.preference = _isDark ? 'dark' : 'light'

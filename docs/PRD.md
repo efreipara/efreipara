@@ -48,7 +48,7 @@ Au-dessus de l'en-tête, une bannière annonce l'événement le plus proche **do
 
 ### Pied de page
 
-- Quatre colonnes (deux par ligne sur téléphone, alignées à gauche) : **Activités** (page des activités + les quatre activités), **Club** (toutes les pages de `navigation.yml`, dont Nous contacter), **Réseaux** (Discord, Instagram, LinkedIn, Bento, GitHub), **Légal** (Mentions légales, Règlement, RGPD, Statut du site — ce dernier dans un nouvel onglet).
+- Quatre colonnes (deux par ligne sur téléphone, alignées à gauche) : **Activités** (page des activités + les quatre activités), **Club** (toutes les pages de `navigation.yml`, dont Nous contacter), **Réseaux** (Discord, Instagram, LinkedIn, Bento vers `/bio`, GitHub), **Légal** (Mentions légales, Règlement, RGPD, Statut du site — ce dernier dans un nouvel onglet).
 - À gauche : copyright de l'année en cours et licences (code source sous MIT, avec le numéro de version discret entre parenthèses après « Code source » — lien vers l'historique des versions, nouvel onglet —, contenus CC BY-NC 4.0, photos, vidéos et logos du club tous droits réservés, puis, sur une ligne à part, logos des partenaires propriété de leurs titulaires).
 - À droite : logo Efrei (lien vers efrei.fr) et icônes des réseaux.
 
@@ -59,8 +59,8 @@ En bas de l'accueil, de la page des activités, de chaque activité, de la galer
 ### Accessibilité et thème
 
 - **Menu d'accessibilité** (icône dans l'en-tête, pleine quand une case affichée n'est pas dans son état par défaut) : cases « Police dyslexique » (Open Dyslexic partout, titres compris) et « Contraste élevé » (contraste renforcé, photos et vidéos épargnées), décochées par défaut, et, pendant une saison seulement, « Décorations de saison » (cochée par défaut, avec l'icône de la saison). Les choix sont gardés sur l'appareil.
-- **Décorations de saison** : à certaines périodes de l'année, des icônes tombent doucement sur tout le site (flocons de neige du 1er au 31 décembre). Elles passent sous l'en-tête et les menus, ne gênent ni la lecture ni les clics, et n'apparaissent pas à l'impression. La période est vérifiée dans le navigateur : la décoration arrive et repart sans nouvelle publication. Décocher la case les coupe pour toutes les saisons ; avec « réduire les animations », aucune décoration.
-- **Clair / sombre** : bouton dans l'en-tête, avec une transition en cercle depuis le bouton quand le navigateur le permet. Par défaut, le thème du système ; un choix manuel vaut pour la session du navigateur.
+- **Décorations de saison** : à certaines périodes de l'année, des icônes tombent doucement sur tout le site (flocons de neige du 1er décembre au 15 janvier), du haut au bas de la page, et défilent avec elle. Elles passent sous l'en-tête et les menus, ne gênent ni la lecture ni les clics, et n'apparaissent pas à l'impression. La période est vérifiée dans le navigateur : la décoration arrive et repart sans nouvelle publication. Décocher la case les coupe pour toutes les saisons ; avec « réduire les animations », aucune décoration.
+- **Clair / sombre** : bouton dans l'en-tête, avec une transition en cercle depuis le bouton quand le navigateur le permet. Par défaut, le thème du système ; un choix manuel vaut pour la session du navigateur. L'icône (soleil ou lune) et le libellé lu par les lecteurs d'écran (« Passer en mode clair » ou « Passer en mode sombre ») suivent le thème affiché, y compris quand il vient du système.
 - Changement de page en fondu.
 - **Comportement d'application** : le texte n'est pas sélectionnable, sauf ce qu'on recopie (e-mail et adresse de la page Contact, réponses de la FAQ, pages légales). Photos et vidéo ne se glissent pas et n'ouvrent pas de menu au clic droit ni à l'appui long ; sur une carte cliquable (album de la galerie, logo de partenaire, document…), ce menu est celui du lien, pour en copier l'adresse ; la vidéo d'accueil n'a ni image dans l'image ni diffusion. Pas de surbrillance à l'appui ni de zoom au double appui ; le zoom à deux doigts reste possible.
 
@@ -145,6 +145,17 @@ Adresses courtes à partager pour chaque activité : `/<activité>` mène direct
 ### QR code — `/qr`
 
 Page autonome, sans en-tête ni pied de page, pour projeter le QR code du club : fond bleu nuit, parachutes blancs qui tombent, QR code centré, bouton discret vers l'accueil en haut à gauche, bouton plein écran en haut à droite, tous deux nommés pour les lecteurs d'écran. Non indexée.
+
+### Liens du club — `/bio`
+
+Page autonome, sans en-tête ni pied de page, à mettre en lien dans les bios Instagram et LinkedIn, dans l'esprit de bento.me. Profil du club en haut, dans une colonne étroite sur téléphone, au-dessus d'un bloc centré à partir de `md`, dans une colonne fixe à gauche à partir de `xl` : logo, nom, accroche, ville, deux chiffres de l'accueil (membres sur Discord, année de création) et le bouton principal « Découvrir le site ». Puis des cartes carrées de 1 × 1, 2 × 1 ou 2 × 2, sur 2 colonnes puis 4 à partir de `md`, d'environ 170 à 200 px de côté quelle que soit la largeur, portées par les photos du club ; toute la surface d'une carte est son lien (curseur main partout). En haut à droite, le menu d'accessibilité (police dyslexique, contraste élevé ; pas de décorations de saison, absentes de la page) et le bouton clair / sombre. Non indexée.
+
+- Premières cartes, par priorité : Instagram en grande carte (mosaïque de quatre photos, compte, « Suivre ») ; le prochain événement en grande carte (photo de l'activité, date, lieu, « Inscription »), absente sans événement à venir et retirée le lendemain sans nouveau `generate` ; Discord sur deux colonnes, à sa couleur (texte et « Rejoindre », plus le nombre de membres et de membres actifs du serveur, mis à jour environ toutes les heures, absents si Discord n'a jamais répondu) ; « Rejoins le club » avec une photo, vers `/rejoindre`.
+- « Nos activités » : une carte photo par activité, avec son libellé et sa pastille à la teinte de l'activité, vers sa page.
+- « Le club » : la galerie en grande carte (photos des quatre derniers albums), puis l'e-mail du club, l'itinéraire vers l'Efrei (Google Maps), LinkedIn et GitHub en petites cartes, chacune avec sa pastille d'action (« Écrire », « Itinéraire », « Suivre », « Voir »).
+- Bannière de fin bleu nuit « Tout le club sur efreipara.fr », avec le bouton « Visiter le site ».
+
+`/liens`, `/lien`, `/links`, `/link`, `/linktree` et `/bento` mènent directement à `/bio`, sans écran de redirection.
 
 ### Pages légales — `/mentions-legales`, `/reglement`, `/rgpd`
 

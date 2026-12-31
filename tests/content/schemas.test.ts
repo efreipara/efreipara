@@ -1,9 +1,18 @@
 import { readdirSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { z } from 'zod'
 import { collections } from '../../content.schemas'
 import { DEFAULT_LOCALE, LOCALE_CODES, OPTIONAL_TRANSLATIONS } from '../../app/utils/locales'
 import { allContentFiles, contentDir, readContent, sourceFiles } from './helpers'
+
+// Champs « integer » du JSON Schema, celui que Nuxt Content lit pour choisir le type des colonnes
+const integerFields = (schema: z.ZodType) =>
+  Object.entries(z.toJSONSchema(schema, { unrepresentable: 'any' }).properties ?? {})
+    .filter(([, field]) => {
+      const types = typeof field === 'object' ? [field, ...(field.anyOf ?? [])] : []
+      return types.some((type) => typeof type === 'object' && type.type === 'integer')
+    })
+    .map(([key]) => key)
 
 describe('schémas des collections', () => {
   for (const locale of LOCALE_CODES) {
@@ -59,29 +68,27 @@ describe('schémas des collections', () => {
   })
 
   it('aucun champ de premier niveau n’est un entier .int() (colonne TEXT dans Content)', () => {
-    const unwrap = (schema: z.ZodTypeAny): z.ZodTypeAny =>
-      schema instanceof z.ZodOptional ||
-      schema instanceof z.ZodNullable ||
-      schema instanceof z.ZodDefault
-        ? unwrap(schema._def.innerType)
-        : schema
-    const integers = Object.entries(collections).flatMap(([name, collection]) =>
-      Object.entries((collection.schema as z.AnyZodObject).shape)
-        .filter(([, field]) => {
-          const inner = unwrap(field as z.ZodTypeAny)
-          // isInt compte aussi multipleOf(1), converti, lui, en « number »
-          return inner instanceof z.ZodNumber && inner._def.checks.some((c) => c.kind === 'int')
-        })
-        .map(([key]) => `${name}.${key}`),
+    const integers = Object.entries(collections).flatMap(([name, { schema }]) =>
+      integerFields(schema).map((key) => `${name}.${key}`),
     )
     expect(integers).toEqual([])
+  })
+
+  it('un entier .int() est repéré, multipleOf(1) est accepté', () => {
+    const schema = z.object({
+      int: z.number().int(),
+      facultatif: z.number().int().optional(),
+      nullable: z.number().int().nullable(),
+      multiple: z.number().multipleOf(1).optional(),
+    })
+    expect(integerFields(schema)).toEqual(['int', 'facultatif', 'nullable'])
   })
 
   it('refuse un lien javascript:, data: ou //hôte', () => {
     const file = 'pages/rejoindre.yml'
     for (const link of ['javascript:alert(1)', 'data:text/html,x', '//exemple.test']) {
-      const data = structuredClone(readContent(file))
-      data.options[0].link = link
+      const data = structuredClone(readContent(file)) as { options: { link: string }[] }
+      data.options[0]!.link = link
       expect(collections.rejoindre.schema.safeParse(data).success).toBe(false)
     }
   })

@@ -27,13 +27,16 @@ about:
     - 'Our goal: make skydiving accessible to students in a safe and friendly setting, with no prior experience needed.'
 
 stats:
-  - title: 100+
+  - key: members
+    title: 100+
     description: Active members on Discord
     icon: tabler:users
-  - title: '4'
+  - key: activities
+    title: '4'
     description: Activities on offer
     icon: tabler:parachute
-  - title: '2016'
+  - key: founded
+    title: '2016'
     description: Year the club was founded
     icon: tabler:calendar
 

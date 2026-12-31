@@ -28,6 +28,17 @@ export const CDN_IMAGE_LAYOUTS = {
     sizes: '(min-width: 1280px) 290px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw',
     max: 960,
   },
+  // Grande carte de /bio : deux colonnes sur quatre (à côté du profil en xl, sous lui en md),
+  // toute la colonne étroite (448 px au plus) avant
+  tile: {
+    sizes: '(min-width: 1280px) 390px, (min-width: 768px) 360px, (min-width: 640px) 408px, 320px',
+    max: 960,
+  },
+  // Mosaïques des cartes 2 × 2 de /bio (Instagram, galerie) : un quart de la carte
+  thumb: {
+    sizes: '(min-width: 1280px) 190px, (min-width: 768px) 175px, (min-width: 640px) 200px, 160px',
+    max: 480,
+  },
 } as const satisfies Record<string, { sizes: string; max: CdnImageWidth }>
 export type CdnImageLayout = keyof typeof CDN_IMAGE_LAYOUTS
 

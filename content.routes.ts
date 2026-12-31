@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { parse } from 'yaml'
+import { discordInviteCode } from './app/utils/discord'
 import {
   DEFAULT_LOCALE,
   ENABLED_LOCALE_CODES,
@@ -29,6 +30,15 @@ export const allRedirectRoutes = () =>
 // Adresse de production (seo.yml) : liens canoniques et hreflang absolus
 export const siteBaseUrl = () =>
   (readContent('global/seo.yml') as { defaults: { baseUrl: string } }).defaults.baseUrl
+
+// Adresses courtes /<alias> vers /bio (bio.yml)
+export const bioAliases = () => readContent('pages/bio.yml').aliases as string[]
+
+// Code de l'invitation Discord du club (club.yml), pour le script du conteneur (nginx/discord-counts.sh)
+export const discordInvite = () => {
+  const { socials } = readContent('global/club.yml') as { socials: { key: string; url: string }[] }
+  return discordInviteCode(socials.find((social) => social.key === 'discord')?.url ?? '')
+}
 
 // Raccourcis /<clé> vers /activites/<clé>, un par fichier d'activité
 export const activityShortcuts = () =>

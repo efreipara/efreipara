@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { ref } from 'vue'
 import { contentProxy } from '../../app/utils/content-proxy'
 import {
@@ -36,7 +36,7 @@ describe('langues', () => {
   })
 
   it('place la source dans le dossier de la langue, préfixe d’adresse conservé', () => {
-    expect(localizedSource('pages/home.yml', 'fr')).toBe('fr/pages/home.yml')
+    expect(localizedSource('pages/home.yml', 'fr')).toBe<string>('fr/pages/home.yml')
     expect(localizedSource({ include: 'pages/legal/*.md', prefix: '/' }, 'fr')).toEqual({
       include: 'fr/pages/legal/*.md',
       prefix: '/',

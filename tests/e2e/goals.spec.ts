@@ -1,7 +1,7 @@
+import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from '@playwright/test'
-import { format, resolveConfig } from 'prettier'
 import {
   defaultLocaleGoalName,
   goalLinkKey,
@@ -24,6 +24,14 @@ const listFile = join(root, 'docs/plausible/goals.txt')
 const scriptFile = join(root, 'docs/plausible/goals-console.js')
 // Noms relevés sur les pages françaises, repris par le plugin sur les pages d'une autre langue
 const namesFile = join(root, 'app/utils/goal-names.json')
+
+// Mise en forme du dépôt (bunfig.toml) : Playwright tourne sous Node, bun fmt passe par la commande
+const format = (text: string, file: string) =>
+  execFileSync('bun', ['fmt', '--no-script', '--stdin-filepath', file], {
+    cwd: root,
+    input: text,
+    encoding: 'utf8',
+  })
 
 const seo = readYaml<SeoData>('global/seo.yml')
 const labels = readYaml<{
@@ -128,8 +136,8 @@ test.describe('goals Plausible', () => {
         await page.locator('header nav a[href="/activites/tandem"]').waitFor()
       }
       await add()
-      // Cartes d'événements (accueil, pages d'activité), présentes seulement avant un événement
-      if (path === '/' || path.startsWith('/activites/'))
+      // Cartes d'événements (accueil, pages d'activité, /bio), présentes seulement avant un événement
+      if (path === '/' || path === '/bio' || path.startsWith('/activites/'))
         names.add(goalName(pageGoalName(path, await page.title(), seo), labels.events.register))
     }
 
@@ -148,19 +156,18 @@ test.describe('goals Plausible', () => {
 
     const sortKeys = (record: Record<string, string>) =>
       Object.fromEntries(Object.entries(record).sort(([a], [b]) => a.localeCompare(b, 'fr')))
-    const namesJson = await format(
+    const namesJson = format(
       JSON.stringify({
         scopes: sortKeys(goalNames.scopes),
         links: sortKeys(goalNames.links),
         labels: goalNames.labels,
       }),
-      { ...(await resolveConfig(namesFile)), filepath: namesFile },
+      namesFile,
     )
 
     if (process.env.UPDATE_GOALS) {
       writeFileSync(listFile, `${sorted.join('\n')}\n`)
-      const options = { ...(await resolveConfig(scriptFile)), filepath: scriptFile }
-      writeFileSync(scriptFile, await format(consoleScript(sorted), options))
+      writeFileSync(scriptFile, format(consoleScript(sorted), scriptFile))
       writeFileSync(namesFile, namesJson)
     }
     const listed = readFileSync(listFile, 'utf8').trim().split('\n')

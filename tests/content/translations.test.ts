@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { DEFAULT_LOCALE, LOCALE_CODES, localizePath } from '../../app/utils/locales'
 import { allContentFiles, readContent } from './helpers'
 

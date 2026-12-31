@@ -1,5 +1,5 @@
 import { basename } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { buildLlmsText, type LlmsData } from '../../app/utils/llms'
 import { collections } from '../../content.schemas'
 import { readYaml, siteRoutes, sourceFiles } from './helpers'

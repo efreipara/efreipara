@@ -18,10 +18,11 @@ socials:
     name: LinkedIn
     icon: simple-icons:linkedin
     url: https://linkedin.com/company/efrei-para
-  - key: bento
+  # Page de liens du site (/bio), ouverte dans le même onglet
+  - key: bio
     name: Bento
     icon: simple-icons:bento
-    url: https://karde.me/efreipara
+    url: /bio
   - key: github
     name: GitHub
     icon: simple-icons:github

@@ -1,6 +1,6 @@
 {
   "name": "efreipara",
-  "version": "1.23.2",
+  "version": "1.25.3",
   "type": "module",
   "private": true,
   "scripts": {
@@ -12,9 +12,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
-    "format": "prettier --write .",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "format": "bun fmt",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
     "test:e2e": "playwright test",
     "test:e2e:headed": "PW_SLOWMO=400 playwright test --headed --workers=1",
     "test:all": "bun run generate && bun run test && bun run test:e2e",
@@ -24,39 +24,39 @@
     "docker:build": "set -a && . ./.env && set +a && docker build --build-arg CDN_URL --build-arg PLAUSIBLE_URL --build-arg PLAUSIBLE_DOMAIN -t efreipara ."
   },
   "dependencies": {
-    "vue": "^3.5.46",
-    "vue-router": "^5.5.3"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
   },
   "//typescript": "typescript bloqué en 6.0.x : typescript-eslint ne supporte pas encore TS 7.",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@iconify-json/simple-icons": "^1.2.104",
-    "@iconify-json/tabler": "^1.2.47",
+    "@iconify-json/simple-icons": "^1.2.108",
+    "@iconify-json/tabler": "^1.2.56",
     "@libsql/client": "^0.18.0",
-    "@nuxt/content": "^3.17.0",
+    "@nuxt/content": "^3.17.1",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/fonts": "^1.2.1",
-    "@nuxt/icon": "^2.6.3",
-    "@nuxt/ui": "^4.13.1",
-    "@nuxtjs/i18n": "^10.7.0",
-    "@nuxtjs/plausible": "^4.1.0",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11",
-    "eslint": "^10.16.0",
-    "nuxt": "^4.7.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/ui": "^4.13.3",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@nuxtjs/plausible": "^5.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "nuxt": "^4.7.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "unist-util-visit": "^5.2.0",
-    "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14",
+    "vue-tsc": "^3.4.5",
     "yaml": "^2.9.1"
   },
-  "//overrides": "zod 4 et minimatch 11 forcés pour les failles GHSA-mrhx-c7xc-m3w5 et GHSA-g3hv-75wg-m249 : à retirer quand @nuxt/content dépendra de zod 4 et archiver de readdir-glob 4.",
+  "//overrides": "zod 4, minimatch 11, tar 8 et ws 8.23 forcés pour les failles GHSA-mrhx-c7xc-m3w5, GHSA-g3hv-75wg-m249, GHSA-3924-r96c-gp9w (et suivantes de minimatch, dont GHSA-p9q2-3w37-w9wr), GHSA-25mm-r35j-6hgm (et suivantes de node-tar, dont GHSA-qxp6-2fh7-hvwj), GHSA-37g9-w4hg-h9qr et GHSA-8862-65x6-997w : à retirer quand @nuxt/content dépendra de zod 4 et de ws 8.23, archiver de readdir-glob 4 et @mapbox/node-pre-gyp de tar 8.",
   "overrides": {
-    "minimatch": "^11.0.9",
+    "minimatch": "^11.0.31",
+    "tar": "^8.2.3",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }

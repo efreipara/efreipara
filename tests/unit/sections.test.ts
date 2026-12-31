@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { isBandSection } from '../../app/utils/sections'
 
 describe('isBandSection', () => {

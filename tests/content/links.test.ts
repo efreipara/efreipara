@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { delocalizePath, LOCALE_CODES } from '../../app/utils/locales'
 import { seoKeyFromPath } from '../../app/utils/seo'
 import {

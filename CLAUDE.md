@@ -15,7 +15,7 @@ La documentation est découpée par usage dans `docs/`. **Lire le ou les documen
 | [`docs/CONTENT.md`](docs/CONTENT.md)             | Collections, champs, formats, fichiers attendus sur le CDN       | modifier `content/`, `content.schemas.ts`, ajouter une activité    |
 | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Thème, couleurs, polices, icônes, composants réutilisables       | toucher à l'interface                                              |
 | [`docs/SECURITY.md`](docs/SECURITY.md)           | Modèle de menace, invariants (secrets, `v-html`, CSP, dépôt)     | ajouter une variable, un `v-html`, une origine externe, un en-tête |
-| [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md)       | Conventions de code, Prettier, ESLint, format des commits        | écrire du code ou un commit                                        |
+| [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md)       | Conventions de code, `bun fmt`, ESLint, format des commits       | écrire du code ou un commit                                        |
 | [`docs/TESTING.md`](docs/TESTING.md)             | Vérifications avant de livrer                                    | terminer une livraison                                             |
 | [`docs/plausible/`](docs/plausible/README.md)    | Noms des événements Plausible, création des Goals                | créer les Goals d'un site Plausible                                |
 
@@ -32,7 +32,7 @@ Installation et variables d'environnement : `README.md` ; historique des version
 | `content.schemas.ts`, collection, champ, format, nommage des images du CDN | `docs/CONTENT.md`                   |
 | Couleur, police, icône, règle visuelle, composant réutilisable             | `docs/DESIGN_SYSTEM.md`             |
 | Secret, `v-html`, origine externe, CSP, en-tête, image Docker              | `docs/SECURITY.md`                  |
-| Convention, Prettier, ESLint, format des commits                           | `docs/CODE_STYLE.md`                |
+| Convention, `bun fmt`, ESLint, format des commits                          | `docs/CODE_STYLE.md`                |
 | Outil de test, script, liste de vérifications, CI                          | `docs/TESTING.md`                   |
 | Lien, libellé de lien ou page ajouté, renommé ou retiré                    | `docs/plausible/` (`bun run goals`) |
 | Variable d'environnement, installation, édition de contenu                 | `README.md` + `.env.example`        |
@@ -52,7 +52,7 @@ Installation et variables d'environnement : `README.md` ; historique des version
 - Icônes : `@nuxt/icon` (Tabler, Simple Icons, collections maison), embarquées au build
 - Audience : **Plausible**
 - Service : **nginx** non-root dans **Docker**
-- Qualité : **ESLint** (`@nuxt/eslint`), **Prettier**, CI **GitHub Actions** (obligatoire pour fusionner vers `main`)
+- Qualité : **ESLint** (`@nuxt/eslint`), **`bun fmt`**, CI **GitHub Actions** (obligatoire pour fusionner vers `main`)
 
 ## Documentation et MCP
 
@@ -62,25 +62,27 @@ Les serveurs MCP **Nuxt** et **Nuxt UI** sont disponibles. Les utiliser systéma
 - pour les icônes : `search-icons` ;
 - pour la configuration Nuxt, Nuxt Content, les modules, le prérendu : outils du MCP Nuxt.
 
-Le serveur MCP **Playwright** (`.mcp.json`) pilote Brave pour vérifier une page en local, **en fenêtre visible** (sans lui : script `playwright-core`, `headless: false`, `slowMo`), sur un port à part, jamais sur le serveur ni le profil de l'utilisateur : à utiliser pour tout changement visible ([TESTING.md](docs/TESTING.md#vérification-par-claude-dans-le-navigateur)).
+Tout changement visible se vérifie dans un **navigateur visible**, sur un port à part, jamais sur le serveur ni le profil de l'utilisateur : le **navigateur intégré** de l'application de bureau Claude (serveurs de `.claude/launch.json`), sinon le serveur MCP **Playwright** (`.mcp.json`), qui pilote Brave ([TESTING.md](docs/TESTING.md#vérification-par-claude-dans-le-navigateur)).
 
 Ne jamais supposer une API de mémoire quand le MCP peut la confirmer : les versions évoluent vite (Nuxt, Nuxt UI, Nuxt Content, Tailwind).
 
 ## Skills
 
-Les skills ne sont pas dans git : `bun run skills` (`scripts/install-skills.sh`) les télécharge dans `.claude/skills/` (checklists citées dans `.claude/references/`), depuis leurs dépôts d'origine à des commits épinglés. À lancer une fois, puis à chaque changement du script ; mettre à jour un skill, c'est changer son commit épinglé après relecture du diff du skill.
+Les skills ne sont pas dans git : `bun run skills` (`scripts/install-skills.sh`) les télécharge dans `.claude/skills/`, depuis leurs dépôts d'origine à des commits épinglés. À lancer une fois, puis à chaque changement du script ; mettre à jour un skill, c'est changer son commit épinglé après relecture du diff du skill.
 
 Ils s'utilisent selon la demande. Charger le skill avant de commencer, sans attendre qu'il soit nommé.
 
-| Demande                                                                   | Skill                          |
-| ------------------------------------------------------------------------- | ------------------------------ |
-| Créer ou modifier une page, une section, un composant ; accessibilité     | `frontend-ui-engineering`      |
-| Finition visuelle, animation, transition, micro-interaction               | `emil-design-eng`              |
-| Geste, glisser, carrousel, interaction tactile, ressort                   | `apple-design`                 |
-| Bug dont la cause n'est pas évidente, `dev`, `generate` ou build en échec | `debugging-and-error-recovery` |
-| Lenteur, Core Web Vitals, poids des images ou de la vidéo                 | `performance-optimization`     |
-| Fin d'une livraison `feat`, avant le dernier commit                       | `code-review-and-quality`      |
-| Demande floue, où plusieurs interprétations changent le résultat          | `interview-me`                 |
+| Demande                                                                       | Skill                          |
+| ----------------------------------------------------------------------------- | ------------------------------ |
+| Créer ou modifier une page, une section, un composant ; accessibilité         | `frontend-ui-engineering`      |
+| Finition visuelle, animation, transition, micro-interaction                   | `emil-design-eng`              |
+| Geste, glisser, carrousel, interaction tactile, ressort                       | `apple-design`                 |
+| Plusieurs éléments animés ensemble : décalage, enchaînement, entrée de groupe | `choreograph`                  |
+| Animation saccadée, choix des propriétés animées, `will-change`               | `animation-performance`        |
+| Bug dont la cause n'est pas évidente, `dev`, `generate` ou build en échec     | `debugging-and-error-recovery` |
+| Lenteur, Core Web Vitals, poids des images ou de la vidéo                     | `performance-optimization`     |
+| Fin d'une livraison `feat`, avant le dernier commit                           | `code-review-and-quality`      |
+| Demande floue, où plusieurs interprétations changent le résultat              | `interview-me`                 |
 
 - Uniquement sur demande explicite : `code-simplification`, `security-and-hardening`, `security-audit` (audit complet en six phases, rapports dans `reports/`, ignoré par git).
 - Un skill s'applique à la tâche en cours : ignorer ses consignes d'accueil ou de présentation.
@@ -104,7 +106,7 @@ Détail dans [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md). L'essentiel :
 - Travailler sur `dev` ; `main` est la production.
 - **Jamais de push. Jamais de ligne `Co-Authored-By`** ni autre mention de Claude dans les messages de commit.
 - `CLAUDE.md` et `scripts/install-skills.sh` sont versionnés : une modification des conventions ou de la liste des skills se commite comme le reste.
-- Jamais commités : `.claude/skills/`, `.claude/references/`, `CLAUDE.local.md`, `.claude/settings.local.json` et tout fichier ignoré par git (ne jamais forcer un `git add -f`).
+- Jamais commités : `.claude/skills/`, `CLAUDE.local.md`, `.claude/settings.local.json` et tout fichier ignoré par git (ne jamais forcer un `git add -f`).
 - Ne pas inclure dans un commit des modifications du dépôt qu'on n'a pas faites soi-même.
 
 ## Versions
@@ -119,11 +121,11 @@ Détail dans [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md). L'essentiel :
 | `perf`                                       | site livré plus rapide ou plus léger                                                                                                                                | **corrective**                 |
 | `build`                                      | dépendances, `Dockerfile`, nginx, config de build : **corrective** si ce qui est servi change (dépendance embarquée dans le site, image, en-têtes), sinon inchangée | corrective ou inchangée        |
 | `refactor`                                   | code réécrit, site généré identique (sinon ce n'est pas un refactor)                                                                                                | inchangée                      |
-| `style`                                      | mise en forme du code uniquement (Prettier) ; un changement d'apparence est un `feat` ou un `fix`                                                                   | inchangée                      |
-| `test`, `docs`, `ci`, `chore`                | tests, documentation, outillage de dev (Vitest, Playwright, ESLint…), configuration Claude                                                                          | inchangée                      |
+| `style`                                      | mise en forme du code uniquement (`bun fmt`) ; un changement d'apparence est un `feat` ou un `fix`                                                                  | inchangée                      |
+| `test`, `docs`, `ci`, `chore`                | tests, documentation, outillage de dev (Playwright, ESLint…), configuration Claude                                                                                  | inchangée                      |
 | `!` après le type, ou pied `BREAKING CHANGE` | changement incompatible : adresse publique supprimée ou renommée sans redirection                                                                                   | **majeure** (1.1.0 → 2.0.0)    |
 
-- Une mise à jour de dépendances qui ne touche que l'outillage (Vitest, Playwright, ESLint, Prettier, types) reste un `chore(bun)` ; dès qu'une dépendance embarquée dans le site ou utilisée pour le générer change, c'est un `build(bun)`.
+- Une mise à jour de dépendances qui ne touche que l'outillage (Playwright, ESLint, types) reste un `chore(bun)` ; dès qu'une dépendance embarquée dans le site ou utilisée pour le générer change, c'est un `build(bun)`.
 - En cas de doute sur l'effet, comparer le site généré avant et après (HTML, payloads, CSS, liste des fichiers).
 - **Une version par livraison** : quand une demande produit plusieurs commits, incrémenter une seule fois, dans le **dernier commit du lot**, au niveau le plus haut des commits du lot (un `fix` et un `feat` donnent une mineure). Ce commit met à jour `package.json` **et** `CHANGELOG.md` (entrée datée, rubriques « Ajouts », « Modifications », « Corrections », en français, rédigées pour un visiteur ou un membre du bureau).
 - Poser ensuite un **tag git local annoté** `vX.Y.Z` sur ce commit, sur `dev` (`git tag -a vX.Y.Z -m "Efrei Para X.Y.Z"`). Jamais de push : les tags partent avec `git push --follow-tags`.
@@ -136,12 +138,12 @@ bun install
 bun run skills        # skills Claude Code dans .claude/skills/ (une fois, puis à chaque changement du script)
 bun dev               # développement sur http://localhost:3000
 bun run lint          # ESLint (lint:fix pour corriger)
-bun run test          # Vitest : logique pure et contenu
+bun run test          # bun test : logique pure et contenu
 bun run test:e2e      # Playwright sur le site généré (après generate)
 bun run test:e2e:headed  # les mêmes dans une fenêtre Brave visible
 bun run test:all      # generate + test + test:e2e
 bun run goals         # liste des Goals Plausible (docs/plausible/), après generate
-bun run format        # Prettier sur tout le dépôt
+bun run format        # bun fmt sur tout le dépôt
 bun run generate      # génère le site statique dans .output/public
 bun run preview       # sert le site généré sur http://127.0.0.1:4173 (règles de nginx)
 bun run docker:build  # image Docker à partir du .env

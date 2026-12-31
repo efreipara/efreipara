@@ -35,6 +35,9 @@ test.describe('événements', () => {
       has: page.getByRole('heading', { name: labels.activity.events }),
     })
     await expect(section).toContainText(event!.title)
+
+    await gotoReady(page, '/bio')
+    await expect(page.getByRole('heading', { name: event!.title, exact: true })).toBeVisible()
   })
 
   test("flèche et bouton vidéo du hero dans l'écran, bannière ouverte ou fermée", async ({
@@ -84,5 +87,7 @@ test.describe('événements', () => {
       await expect(card).toHaveCount(0)
       await expect(banner).toHaveCount(0)
     }
+    await gotoReady(page, '/bio')
+    await expect(page.getByRole('heading', { name: event!.title, exact: true })).toHaveCount(0)
   })
 })

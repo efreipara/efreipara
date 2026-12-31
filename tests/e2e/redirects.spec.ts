@@ -5,6 +5,7 @@ import { redirectRoutes, shortcuts } from './routes'
 
 const club = readYaml<{ socials: { key: string; url: string }[] }>('global/club.yml')
 const rejoindre = readYaml<{ options: { slug: string; link: string }[] }>('pages/rejoindre.yml')
+const bio = readYaml<{ aliases: string[] }>('pages/bio.yml')
 
 // Cible de chaque redirection : le réseau de même clé, ou le formulaire de l'option
 const targetOf = (path: string) => {
@@ -37,5 +38,12 @@ for (const key of shortcuts) {
   test(`/${key} mène directement à /activites/${key}`, async ({ page }) => {
     await page.goto(`/${key}`)
     await expect(page).toHaveURL(new RegExp(`/activites/${key}$`))
+  })
+}
+
+for (const alias of bio.aliases) {
+  test(`/${alias} mène directement à /bio`, async ({ page }) => {
+    await page.goto(`/${alias}`)
+    await expect(page).toHaveURL(/\/bio$/)
   })
 }

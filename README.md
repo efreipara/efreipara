@@ -9,7 +9,7 @@
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)](https://nuxt.com)
 [![Nuxt UI 4](https://img.shields.io/badge/Nuxt_UI-4-00DC82?logo=nuxt&logoColor=white)](https://ui.nuxt.com)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Bun](https://img.shields.io/badge/Bun-1.4-fbf0df?logo=bun&logoColor=white)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/Bun-1.5-fbf0df?logo=bun&logoColor=white)](https://bun.sh)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![CI](https://github.com/efreipara/efreipara/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/efreipara/efreipara/actions/workflows/ci.yml)
@@ -126,10 +126,10 @@ bun lint
 # Vérifier les types (vue-tsc)
 bun run typecheck
 
-# Pour formatter le code avec Prettier
-bun format
+# Pour formater le code (bun fmt)
+bun run format
 
-# Tests : logique et contenu (Vitest), puis site généré (Playwright, sur Brave ou Chromium)
+# Tests : logique et contenu (bun test), puis site généré (Playwright, sur Brave ou Chromium)
 bun run test
 bun run generate && bun run test:e2e
 
@@ -220,6 +220,8 @@ Pour mettre à jour une dépendance spécifique :
 ```bash
 bun update <package-name> --latest
 ```
+
+Une version publiée depuis moins de 3 jours est ignorée : voir [docs/SECURITY.md](docs/SECURITY.md#6-dépendances), exceptions comprises.
 
 ### Déploiement
 

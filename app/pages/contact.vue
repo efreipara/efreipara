@@ -50,7 +50,7 @@
               v-for="social in socials"
               :key="social.name"
               :to="social.url"
-              target="_blank"
+              :target="linkTarget(social.url)"
               :icon="social.icon"
               variant="secondary"
             >

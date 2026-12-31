@@ -19,7 +19,7 @@
     },
     {
       label: footerTitles.value.social,
-      children: socials.value.map((s) => ({ label: s.name, to: s.url, target: '_blank' })),
+      children: socials.value.map((s) => ({ label: s.name, to: s.url, target: linkTarget(s.url) })),
     },
     {
       label: footerTitles.value.legal,
@@ -104,7 +104,7 @@
         v-for="social in socials"
         :key="social.name"
         :to="social.url"
-        target="_blank"
+        :target="linkTarget(social.url)"
         :icon="social.icon"
         :aria-label="fillLabel(labels.socialLink, { name: social.name })"
         color="neutral"

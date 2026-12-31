@@ -1,7 +1,7 @@
 # Efrei Para — Style de code
 
 > **Périmètre** : conventions d'écriture du code, outils de formatage et de lint, format des commits.
-> **À mettre à jour** dès qu'une convention, la configuration Prettier / ESLint ou le format des commits change.
+> **À mettre à jour** dès qu'une convention, la configuration de `bun fmt` / ESLint ou le format des commits change.
 > L'organisation des dossiers est dans [ARCHITECTURE.md](ARCHITECTURE.md), les règles visuelles dans [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## Langues
@@ -13,7 +13,7 @@
 
 ## Vue et TypeScript
 
-- Composants en `<script setup lang="ts">`, script et style indentés dans le bloc (Prettier `vueIndentScriptAndStyle`).
+- Composants en `<script setup lang="ts">`, script et style indentés dans le bloc (`vueIndentScriptAndStyle` de `bun fmt`).
 - Props typées par `defineProps<{ … }>()` (avec `withDefaults` si besoin), événements par `defineEmits<{ … }>()`.
 - Templates : composants en `PascalCase`, toutes les balises sans contenu auto-fermantes (`<UIcon … />`, `<img … />`).
 - Composants rangés par zone dans `components/<zone>/`, nommés sans répéter la zone (`activite/Hero.vue` → `<ActiviteHero>`).
@@ -27,13 +27,13 @@
 - Icône Nuxt UI générique : `appConfig.ui.icons.<nom>` ; icône propre au site : un champ `icon` dans le fichier de contenu de la page ou du composant qui l'affiche ; icône d'activité : `getIcon(type)` de `useActivities()` ; icône d'un réseau : `getSocial(key).icon` de `useClub()`. Écrire un nom `tabler:*` en dur seulement quand aucune entrée n'existe, et toujours en entier (scan des icônes).
 - Couleurs sémantiques Nuxt UI plutôt que des teintes Tailwind ; teinte d'activité par `color-mix` ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#teinte-dactivité)).
 - Une classe Tailwind construite dynamiquement doit apparaître **en entier** quelque part dans les fichiers scannés, sinon elle n'est pas générée (voir le commentaire en tête de `app/utils/category-color.ts`).
-- L'ordre des classes est fixé par `prettier-plugin-tailwindcss`.
+- L'ordre des classes est fixé par `bun fmt` (`sortTailwindcss`).
 - Pour personnaliser un composant Nuxt UI, passer par sa prop `ui` (ou `app.config.ts` pour un réglage global) plutôt que surcharger son CSS.
 
 ## Formatage et lint
 
-- **Prettier** ([`.prettierrc.json`](../.prettierrc.json)) : sans point-virgule, guillemets simples, virgules finales, 100 colonnes, `htmlWhitespaceSensitivity: ignore`, plugin Tailwind. `bun run format` formate tout le dépôt, Markdown compris, sauf les fichiers de `.gitignore` (dont `.claude/skills/` et `.claude/references/`, skills tiers repris sans modification). VS Code formate à l'enregistrement (`.vscode/settings.json`).
-- **ESLint** ([`eslint.config.mjs`](../eslint.config.mjs)) : configuration `@nuxt/eslint`, plus balises auto-fermantes partout, composants en `PascalCase` dans les templates, variables inutilisées et `v-html` en erreur (le Markdown du contenu passe par `<MDC>`, voir [SECURITY.md](SECURITY.md#2-html-issu-du-contenu)). `.claude/skills/` est exclu : ce code tiers est repris sans modification (`scripts/install-skills.sh`). `bun run lint`, `bun run lint:fix`.
+- **`bun fmt`**, le formateur intégré à Bun (section `[fmt]` de [`bunfig.toml`](../bunfig.toml)) : sans point-virgule, guillemets simples, virgules finales, 100 colonnes, `htmlWhitespaceSensitivity: ignore`, classes Tailwind triées. `bun run format` formate tout le dépôt, Markdown compris, sauf les fichiers de `.gitignore` (dont `.claude/skills/`, skills tiers repris sans modification). VS Code et VSCodium formatent à l'enregistrement avec l'extension [Run on Save](https://open-vsx.org/extension/pucelle/run-on-save) (`pucelle.run-on-save`), à installer (`.vscode/`).
+- **ESLint** ([`eslint.config.mjs`](../eslint.config.mjs)) : configuration `@nuxt/eslint`, plus balises auto-fermantes partout, composants en `PascalCase` dans les templates, variables inutilisées, éléments HTML obsolètes (`<center>`, `<font>`…) et `v-html` en erreur (le Markdown du contenu passe par `<MDC>`, voir [SECURITY.md](SECURITY.md#2-html-issu-du-contenu)). `.claude/skills/` est exclu : ce code tiers est repris sans modification (`scripts/install-skills.sh`). `bun run lint`, `bun run lint:fix`.
 
 ## Commits
 

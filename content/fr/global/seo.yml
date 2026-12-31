@@ -87,6 +87,11 @@ pages:
     robots: noindex, nofollow
     ogImage: /seo/linkedin.png
 
+  bio:
+    title: Liens du club
+    description: Réseaux, prochains événements et activités d’Efrei Para, en un coup d’œil
+    goal: Bio
+
   qr:
     title: QR code
     description: Scanne notre QR code pour retrouver Efrei Para

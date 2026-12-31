@@ -2,6 +2,73 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.25.3 — 31 décembre 2026
+
+### Corrections
+
+- Mentions légales, règlement et confidentialité, sur un téléphone lent : un lien du menu « Sur cette page » mène de nouveau au début de la section choisie, au lieu de s’arrêter plus bas.
+
+## 1.25.2 — 31 décembre 2026
+
+Mise à jour technique : rien ne change pour les visiteurs.
+
+### Modifications
+
+- Le site est maintenant construit avec Bun 1.5, qui apporte des correctifs de sécurité.
+- Bun met aussi en forme le code et lance les tests, à la place de deux outils séparés (Prettier et Vitest) : moins de dépendances à tenir à jour.
+- Une nouvelle version d’une dépendance n’est installée que 3 jours après sa publication, le temps qu’une version piégée soit repérée.
+
+### Corrections
+
+- Le contrôle qui évite qu’un nombre du contenu soit traité comme du texte fonctionne de nouveau. Aucune page n’était touchée.
+- Les tests sont maintenant vérifiés comme le reste du code, ce qui a fait apparaître cette erreur.
+
+## 1.25.1 — 31 décembre 2026
+
+### Modifications
+
+- Les icônes « personne » et « groupe » du site ont un dessin légèrement différent.
+
+### Corrections
+
+- Mise à jour technique du site et de ses outils, avec des correctifs de sécurité pour les outils qui construisent le site.
+
+## 1.25.0 — 18 décembre 2026
+
+### Modifications
+
+- Les flocons de neige qui tombent sur le site restent jusqu’au 15 janvier, au lieu de s’arrêter le 31 décembre.
+- Les flocons tombent maintenant sur toute la page, du haut jusqu’au pied de page, et défilent avec elle au lieu de rester fixés à l’écran.
+
+## 1.24.1 — 18 décembre 2026
+
+### Corrections
+
+- Mise à jour technique du site et de ses outils, avec un correctif de sécurité pour les outils qui construisent le site. Rien ne change pour les visiteurs.
+
+## 1.24.0 — 18 décembre 2026
+
+### Ajouts
+
+- Nouvelle page efreipara.fr/bio, à mettre en lien dans les bios Instagram et LinkedIn : en un coup d’œil, Instagram, le Discord avec son nombre de membres et de membres actifs (mis à jour toutes les heures), le prochain événement, l’adhésion, les quatre activités, la galerie, les contacts du club et un bouton vers le site.
+- Adresses courtes efreipara.fr/liens, /lien, /links, /link, /linktree et /bento, qui mènent directement à cette page.
+
+### Modifications
+
+- Dans le pied de page, le menu mobile et la page Contact, le lien Bento mène désormais à cette nouvelle page, dans le même onglet.
+
+## 1.23.4 — 4 décembre 2026
+
+### Corrections
+
+- Quand l’appareil est réglé en mode sombre, le bouton clair / sombre de l’en-tête affiche maintenant la lune et propose bien de passer en mode clair, au lieu du soleil et de « Passer en mode sombre ».
+
+## 1.23.3 — 4 décembre 2026
+
+### Corrections
+
+- Mise à jour technique du site et de ses outils, avec des correctifs de sécurité pour les outils qui construisent le site. Rien ne change pour les visiteurs.
+
 ## 1.23.2 — 29 novembre 2026
 
 ### Corrections

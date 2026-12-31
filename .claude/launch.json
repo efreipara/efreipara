@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-genere",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["tests/e2e/serve.ts"],
+      "port": 4173,
+      "url": "http://127.0.0.1:4173"
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["run", "dev", "--port", "3001"],
+      "port": 3001
+    }
+  ]
+}

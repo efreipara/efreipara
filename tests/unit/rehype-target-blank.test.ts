@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import rehypeTargetBlank from '../../rehype-target-blank.mjs'
 
 const link = (href: string) => ({

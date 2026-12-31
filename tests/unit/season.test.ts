@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { activeSeason, isInSeason, isMonthDay } from '../../app/utils/season'
 
 const day = (month: number, date: number) => new Date(2026, month - 1, date, 12)
