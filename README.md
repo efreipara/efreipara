@@ -9,7 +9,7 @@
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)](https://nuxt.com)
 [![Nuxt UI 4](https://img.shields.io/badge/Nuxt_UI-4-00DC82?logo=nuxt&logoColor=white)](https://ui.nuxt.com)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Bun](https://img.shields.io/badge/Bun-1.4-fbf0df?logo=bun&logoColor=white)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/Bun-1.5-fbf0df?logo=bun&logoColor=white)](https://bun.sh)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![CI](https://github.com/efreipara/efreipara/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/efreipara/efreipara/actions/workflows/ci.yml)

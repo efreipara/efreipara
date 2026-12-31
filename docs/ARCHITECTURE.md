@@ -222,7 +222,7 @@ Une chaîne écrite dans `app/` est lue par Tailwind comme une classe potentiell
 
 ### Dockerfile
 
-- **Étape build** : `oven/bun:1.4-alpine`, `bun install --frozen-lockfile`, build args `CDN_URL`, `PLAUSIBLE_URL`, `PLAUSIBLE_DOMAIN` passés en variables d'environnement, puis `bun run generate`.
+- **Étape build** : `oven/bun:1.5-alpine`, `bun install --frozen-lockfile`, build args `CDN_URL`, `PLAUSIBLE_URL`, `PLAUSIBLE_DOMAIN` passés en variables d'environnement, puis `bun run generate`.
 - **Étape service** : `nginxinc/nginx-unprivileged:alpine-slim`, utilisateur `101`, port **8080**. Les templates `nginx/*.conf.template` sont copiés dans `/etc/nginx/templates/` : au démarrage, l'image remplace `${CDN_URL}` et `${PLAUSIBLE_URL}` (gardés en `ENV`) et écrit le résultat dans `conf.d/`. Seul `.output/public` est copié dans la racine web. `HEALTHCHECK` : `wget` sur `/` toutes les 30 s.
 - Après `generate`, `scripts/discord-invite.ts` écrit le code de l'invitation Discord de `club.yml` (`discordInvite`, `content.routes.ts`) ; l'image le copie dans `/etc/efreipara/discord-invite`, hors du site servi.
 - `nginx/discord-counts.sh` est copié dans `/docker-entrypoint.d/` (exécutable) : l'entrypoint le lance avant nginx, sous l'utilisateur 101. En arrière-plan, il relit toutes les heures les chiffres de cette invitation et écrit `/tmp/discord/discord.json` (les deux nombres), sans rien écrire s'il n'a pas de réponse.

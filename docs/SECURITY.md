@@ -49,7 +49,7 @@ Règles :
 - Image de service **non-root** (`nginx-unprivileged`, utilisateur 101, port 8080) contenant `.output/public`, le script `nginx/discord-counts.sh` et le code de l'invitation Discord (`/etc/efreipara/discord-invite`, hors du site servi).
 - Ce script, lancé par l'entrypoint sous l'utilisateur 101, appelle seulement l'API publique d'invitation de Discord (HTTPS sortant, sans jeton) et n'écrit que `/tmp/discord/discord.json`, en extrayant deux nombres de la réponse. Rien n'écoute à part nginx, et `/discord.json` ne contient que ces deux nombres.
 - Les chemins commençant par `.` sont refusés ; un 403 est rendu comme une 404 ; une page inconnue répond un vrai **404** (pas de page 404 en 200). `server_tokens off`.
-- Images de base suivies par tag (`oven/bun:1.4-alpine`, `nginx-unprivileged:alpine-slim`), sans digest.
+- Images de base suivies par tag (`oven/bun:1.5-alpine`, `nginx-unprivileged:alpine-slim`), sans digest.
 
 ### 6. Dépendances
 
