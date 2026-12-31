@@ -2,6 +2,21 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.25.2 — 31 décembre 2026
+
+Mise à jour technique : rien ne change pour les visiteurs.
+
+### Modifications
+
+- Le site est maintenant construit avec Bun 1.5, qui apporte des correctifs de sécurité.
+- Bun met aussi en forme le code et lance les tests, à la place de deux outils séparés (Prettier et Vitest) : moins de dépendances à tenir à jour.
+- Une nouvelle version d’une dépendance n’est installée que 3 jours après sa publication, le temps qu’une version piégée soit repérée.
+
+### Corrections
+
+- Le contrôle qui évite qu’un nombre du contenu soit traité comme du texte fonctionne de nouveau. Aucune page n’était touchée.
+- Les tests sont maintenant vérifiés comme le reste du code, ce qui a fait apparaître cette erreur.
+
 ## 1.25.1 — 31 décembre 2026
 
 ### Modifications
