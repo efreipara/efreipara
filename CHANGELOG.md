@@ -2,6 +2,16 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.25.1 — 31 décembre 2026
+
+### Modifications
+
+- Les icônes « personne » et « groupe » du site ont un dessin légèrement différent.
+
+### Corrections
+
+- Mise à jour technique du site et de ses outils, avec des correctifs de sécurité pour les outils qui construisent le site.
+
 ## 1.25.0 — 18 décembre 2026
 
 ### Modifications
