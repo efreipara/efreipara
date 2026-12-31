@@ -2,6 +2,12 @@
 
 Historique des versions du site Efrei Para. Le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## 1.25.3 — 31 décembre 2026
+
+### Corrections
+
+- Mentions légales, règlement et confidentialité, sur un téléphone lent : un lien du menu « Sur cette page » mène de nouveau au début de la section choisie, au lieu de s’arrêter plus bas.
+
 ## 1.25.2 — 31 décembre 2026
 
 Mise à jour technique : rien ne change pour les visiteurs.

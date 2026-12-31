@@ -266,6 +266,25 @@ test.describe('pages légales', () => {
       .toBe(true)
     expect(new URL(page.url()).hash).toBe('')
   })
+
+  test('le défilement attend le repli du menu, même sur un téléphone lent', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'menu repliable sur téléphone seulement')
+    await gotoReady(page, '/rgpd')
+    await openMobileToc(page)
+    await page.addStyleTag({
+      content: '[data-slot="content"][data-state="closed"] { animation-duration: 1s !important }',
+    })
+    await tocLink(page).click()
+    await expect
+      .poll(async () => {
+        const { top, header } = await sectionTop(page)
+        return top >= header && top < header + 120
+      })
+      .toBe(true)
+  })
 })
 
 test.describe('réduire les animations', () => {
