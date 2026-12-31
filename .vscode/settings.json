@@ -4,14 +4,14 @@
     "source.fixAll.eslint": "explicit"
   },
   "editor.formatOnSave": false,
-  "emeraldwalk.runonsave": {
-    "commands": [
-      {
-        "match": "\\.(vue|ts|js|mjs|css|json|ya?ml|md|toml|html)$",
-        "cmd": "bun fmt --no-script \"${file}\""
-      }
-    ]
-  },
+  "runOnSave.commands": [
+    {
+      "match": "\\.(vue|ts|js|mjs|css|json|ya?ml|md|toml|html)$",
+      "command": "bun fmt --no-script \"${file}\"",
+      "runIn": "backend",
+      "doNotDisturb": true
+    }
+  ],
   "cSpell.language": "en,fr",
   "files.associations": {
     "*.css": "tailwindcss"

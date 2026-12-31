@@ -32,7 +32,7 @@
 
 ## Formatage et lint
 
-- **`bun fmt`**, le formateur intégré à Bun (section `[fmt]` de [`bunfig.toml`](../bunfig.toml)) : sans point-virgule, guillemets simples, virgules finales, 100 colonnes, `htmlWhitespaceSensitivity: ignore`, classes Tailwind triées. `bun run format` formate tout le dépôt, Markdown compris, sauf les fichiers de `.gitignore` (dont `.claude/skills/`, skills tiers repris sans modification). VS Code formate à l'enregistrement avec l'extension [Run on Save](https://marketplace.visualstudio.com/items?itemName=emeraldwalk.RunOnSave), à installer (`.vscode/`).
+- **`bun fmt`**, le formateur intégré à Bun (section `[fmt]` de [`bunfig.toml`](../bunfig.toml)) : sans point-virgule, guillemets simples, virgules finales, 100 colonnes, `htmlWhitespaceSensitivity: ignore`, classes Tailwind triées. `bun run format` formate tout le dépôt, Markdown compris, sauf les fichiers de `.gitignore` (dont `.claude/skills/`, skills tiers repris sans modification). VS Code et VSCodium formatent à l'enregistrement avec l'extension [Run on Save](https://open-vsx.org/extension/pucelle/run-on-save) (`pucelle.run-on-save`), à installer (`.vscode/`).
 - **ESLint** ([`eslint.config.mjs`](../eslint.config.mjs)) : configuration `@nuxt/eslint`, plus balises auto-fermantes partout, composants en `PascalCase` dans les templates, variables inutilisées, éléments HTML obsolètes (`<center>`, `<font>`…) et `v-html` en erreur (le Markdown du contenu passe par `<MDC>`, voir [SECURITY.md](SECURITY.md#2-html-issu-du-contenu)). `.claude/skills/` est exclu : ce code tiers est repris sans modification (`scripts/install-skills.sh`). `bun run lint`, `bun run lint:fix`.
 
 ## Commits
