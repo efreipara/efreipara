@@ -47,7 +47,7 @@ app/
 ├── pages/            # routes (noms en français)
 ├── plugins/          # media-guard.client.ts : ni menu contextuel ni glisser sur img / video / picture ;
 │                     # link-goals.client.ts : événement Plausible à chaque clic de lien
-└── utils/            # fonctions pures, sans Nuxt, testées par Vitest
+└── utils/            # fonctions pures, sans Nuxt, testées par bun test
 server/routes/        # llms.txt.ts : version Markdown du site, prérendue
 content/
 ├── en/               # anglais : mêmes fichiers que fr/, sauf club, partenaires, saisons et pages légales
@@ -61,14 +61,14 @@ nuxt.config.ts        # modules, icônes, polices, Content, Plausible, prérendu
 rehype-target-blank.mjs  # plugin Markdown : liens externes en nouvel onglet
 public/               # polices, favicon, icône tactile, robots.txt, images OpenGraph (seo/), logos partenaires
 nginx/                # templates de configuration (serveur, en-têtes de sécurité)
-tests/                # unit/ et content/ (Vitest), e2e/ (Playwright) : voir TESTING.md
+tests/                # unit/ et content/ (bun test), e2e/ (Playwright) : voir TESTING.md
 scripts/cdn-build.ts  # médias du CDN : originaux de cdn/sources/ → cdn/dist/ (CONTENT.md)
 scripts/discord-invite.ts  # code de l'invitation Discord, écrit au build de l'image (Conteneurisation)
 scripts/install-skills.sh  # skills Claude Code, à des commits épinglés, dans .claude/ (ignoré par git)
 cdn/                  # originaux et fichiers générés pour le CDN, ignoré par git
 .mcp.json             # serveurs MCP du projet (Playwright sur Brave, pour Claude Code)
 .github/workflows/ci.yml  # CI : vérifications, audit, image Docker (TESTING.md)
-bunfig.toml           # délai avant d’installer une nouvelle version (SECURITY.md), réglages de bun fmt (CODE_STYLE.md)
+bunfig.toml           # délai avant d’installer une nouvelle version (SECURITY.md), réglages de bun fmt (CODE_STYLE.md) et de bun test (TESTING.md)
 Dockerfile            # build Bun puis service nginx
 ```
 
@@ -117,7 +117,7 @@ Les clés ne sont pas dans le dossier `shared/` de Nuxt : le build serveur y lai
 
 ### Fonctions pures
 
-Les règles qui méritent un test vivent dans `app/utils/`, sans dépendance à Nuxt : composants et composables les appellent, Vitest les importe directement ([TESTING.md](TESTING.md)). Nuxt les auto-importe ; leur nom ne doit pas reprendre celui d'une variable locale courante ni commencer par `use`.
+Les règles qui méritent un test vivent dans `app/utils/`, sans dépendance à Nuxt : composants et composables les appellent, les tests les importent directement ([TESTING.md](TESTING.md)). Nuxt les auto-importe ; leur nom ne doit pas reprendre celui d'une variable locale courante ni commencer par `use`.
 
 | Module              | Fonctions                                                                                                                                                                                                                                                                                              | Utilisé par                                                                                               |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -137,7 +137,7 @@ Les règles qui méritent un test vivent dans `app/utils/`, sans dépendance à 
 | `navigation.ts`     | `sortHeaderLinks`                                                                                                                                                                                                                                                                                      | `useNavigation`                                                                                           |
 | `activities.ts`     | `ACTIVITY_KEYS`, `isActivity`, `orderActivities`, `activityStem`, `adjacentActivities`, `ACTIVITY_CSS_VAR`, `activityColor`, `activityTint`, `activityClass`                                                                                                                                           | `useActivities`, `ActiviteHero`, tout composant teinté par activité                                       |
 | `category-color.ts` | `categoryColorClasses`, `categoryTextClass`                                                                                                                                                                                                                                                            | `useCategoryColor`                                                                                        |
-| `motion.ts`         | `prefersReducedMotion` (lit `matchMedia`, non testé par Vitest)                                                                                                                                                                                                                                        | `HomeStatCounter`, `HomeHero`, `ActiviteCarousel`, `ColorModeButton`, `useSmoothScroll`                   |
+| `motion.ts`         | `prefersReducedMotion` (lit `matchMedia`, non testé par `bun test`)                                                                                                                                                                                                                                    | `HomeStatCounter`, `HomeHero`, `ActiviteCarousel`, `ColorModeButton`, `useSmoothScroll`                   |
 | `sections.ts`       | `isBandSection`                                                                                                                                                                                                                                                                                        | `ActivitePage`, `/activites`                                                                              |
 | `llms.ts`           | `buildLlmsText`                                                                                                                                                                                                                                                                                        | `server/routes/llms.txt.ts`                                                                               |
 | `goals.ts`          | `GOAL_SEPARATOR`, `linkLabel`, `pageGoalName`, `goalName`, `goalLinkKey`, `defaultLocaleGoalName`                                                                                                                                                                                                      | `plugins/link-goals.client.ts`                                                                            |

@@ -10,3 +10,7 @@ printWidth = 100
 vueIndentScriptAndStyle = true
 htmlWhitespaceSensitivity = "ignore"
 sortTailwindcss = true
+
+# bun test : logique pure et contenu ; tests/e2e/ est lancé par Playwright
+[test]
+pathIgnorePatterns = ["tests/e2e/**"]

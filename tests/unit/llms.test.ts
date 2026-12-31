@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { buildLlmsText, type LlmsData } from '../../app/utils/llms'
 
 const item = (title: string) => ({ title, description: `${title}, en détail` })

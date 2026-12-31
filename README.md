@@ -129,7 +129,7 @@ bun run typecheck
 # Pour formater le code (bun fmt)
 bun run format
 
-# Tests : logique et contenu (Vitest), puis site généré (Playwright, sur Brave ou Chromium)
+# Tests : logique et contenu (bun test), puis site généré (Playwright, sur Brave ou Chromium)
 bun run test
 bun run generate && bun run test:e2e
 

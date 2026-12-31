@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { z } from 'zod'
 import { collections } from '../../content.schemas'
 import { DEFAULT_LOCALE, LOCALE_CODES, OPTIONAL_TRANSLATIONS } from '../../app/utils/locales'

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { cdnImagePath, cdnSrcset, resolveCdnUrl } from '../../app/utils/cdn'
 
 const baseUrl = 'https://cdn.example.org'

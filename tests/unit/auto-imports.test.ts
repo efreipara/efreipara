@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { scanExports } from 'unimport'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 
 // Nuxt n'auto-importe que les exports vus par unimport (mlly). Un `export const X = [ … ]`
 // lui masque l'export suivant : la fonction manque au rendu (« … is not defined », erreur 500).

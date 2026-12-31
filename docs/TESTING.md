@@ -5,7 +5,7 @@
 
 ## Stratégie
 
-- **Vitest** pour la **logique pure** de `app/utils/` et des plugins, et pour le **contenu** (`content/`). Environnement `node`, **sans Nuxt** ([`vitest.config.ts`](../vitest.config.ts)) : ni auto-imports, ni composables, ni composants.
+- **`bun test`** pour la **logique pure** de `app/utils/` et des plugins, et pour le **contenu** (`content/`). Exécution par Bun, **sans Nuxt** (section `[test]` de [`bunfig.toml`](../bunfig.toml), qui laisse `tests/e2e/` à Playwright) : ni auto-imports, ni composables, ni composants.
 - Conséquence sur le code : une règle qui mérite un test (calcul, tri, filtre, règle d'affichage) est écrite comme une fonction pure dans `app/utils/`, puis appelée par le composant ou le composable ([ARCHITECTURE.md](ARCHITECTURE.md#fonctions-pures)). Une règle enfouie dans un composant n'est pas testable ici.
 - **Playwright** pour le **site généré** : pages, erreurs, redirections, interactions et audit d'accessibilité (axe), sur Brave, en desktop et en mobile. Les composants sont testés à travers les pages, pas isolément.
 - Nuxt Content ne valide pas le contenu contre ses schémas au build : ce sont les tests de contenu qui le font, avec les icônes, les liens et la cohérence ([CONTENT.md](CONTENT.md#vérifier-le-contenu)).
@@ -21,7 +21,7 @@
   - `serve.ts` : sert `.output/public` avec les règles de nginx (`try_files`, vraie 404), sur `127.0.0.1` seulement ; c'est aussi `bun run preview` ;
   - `routes.ts` : la liste des pages de chaque langue, la même que celle des tests de contenu, et les redirections de `content.routes.ts` ;
   - `a11y-known.ts` : les violations graves déjà présentes, par règle et par page.
-- Un `describe` par fonction (Vitest) ou par sujet (Playwright), cas décrits en français.
+- Un `describe` par fonction (`bun test`) ou par sujet (Playwright), cas décrits en français.
 
 ## Ce qui doit être testé
 
@@ -46,7 +46,7 @@ Une correction de bogue dans une de ces zones s'accompagne d'un test qui échoua
 ## Commandes
 
 ```bash
-bun run test         # tests Vitest (logique pure et contenu)
+bun run test         # bun test (logique pure et contenu)
 bun run test:watch   # mode interactif
 bun run test:e2e     # tests Playwright, sur le site déjà généré (headless)
 bun run test:e2e:headed  # les mêmes dans une fenêtre Brave visible, ralentis (PW_SLOWMO=400)
@@ -81,11 +81,11 @@ bun run docker:build # quand le Dockerfile, nginx, les variables ou les dépenda
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) tourne sur les runners de GitHub à chaque PR (un run par commit poussé), ou à la main sur une branche : onglet Actions, ou `gh workflow run ci.yml --ref dev`. Ses trois jobs sont **obligatoires pour fusionner vers `main`** (ruleset « main : PR obligatoire ») :
 
-| Job             | Ce qu'il vérifie                                                                                                                                                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `verifications` | `bun install --frozen-lockfile`, `bun fmt --check`, lint, typecheck, Vitest, `generate` (échoue si le journal contient une erreur de prérendu), puis Playwright sur le Chromium de Playwright, headless |
-| `audit`         | `bun audit --audit-level=high` : aucune faille élevée ou critique ([SECURITY.md](SECURITY.md#6-dépendances))                                                                                            |
-| `docker`        | construction de l'image, puis le conteneur : `/` en 200 avec la CSP, une page inconnue et `/.env` en 404                                                                                                |
+| Job             | Ce qu'il vérifie                                                                                                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verifications` | `bun install --frozen-lockfile`, `bun fmt --check`, lint, typecheck, `bun test`, `generate` (échoue si le journal contient une erreur de prérendu), puis Playwright sur le Chromium de Playwright, headless |
+| `audit`         | `bun audit --audit-level=high` : aucune faille élevée ou critique ([SECURITY.md](SECURITY.md#6-dépendances))                                                                                                |
+| `docker`        | construction de l'image, puis le conteneur : `/` en 200 avec la CSP, une page inconnue et `/.env` en 404                                                                                                    |
 
 - Les variables d'environnement y ont des valeurs fictives (`https://cdn.example.org`…) : le site se génère avec vidéo et carrousels, les tests e2e coupant de toute façon les requêtes externes.
 - En cas d'échec de Playwright, le rapport HTML est joint au run (artefact `playwright-report`, 7 jours).

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'bun:test'
 import { isAtDestination, scrollDestination, toAnchorId } from '../../app/utils/anchor'
 
 describe('toAnchorId', () => {

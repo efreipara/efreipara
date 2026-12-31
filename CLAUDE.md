@@ -122,10 +122,10 @@ Détail dans [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md). L'essentiel :
 | `build`                                      | dépendances, `Dockerfile`, nginx, config de build : **corrective** si ce qui est servi change (dépendance embarquée dans le site, image, en-têtes), sinon inchangée | corrective ou inchangée        |
 | `refactor`                                   | code réécrit, site généré identique (sinon ce n'est pas un refactor)                                                                                                | inchangée                      |
 | `style`                                      | mise en forme du code uniquement (`bun fmt`) ; un changement d'apparence est un `feat` ou un `fix`                                                                  | inchangée                      |
-| `test`, `docs`, `ci`, `chore`                | tests, documentation, outillage de dev (Vitest, Playwright, ESLint…), configuration Claude                                                                          | inchangée                      |
+| `test`, `docs`, `ci`, `chore`                | tests, documentation, outillage de dev (Playwright, ESLint…), configuration Claude                                                                                  | inchangée                      |
 | `!` après le type, ou pied `BREAKING CHANGE` | changement incompatible : adresse publique supprimée ou renommée sans redirection                                                                                   | **majeure** (1.1.0 → 2.0.0)    |
 
-- Une mise à jour de dépendances qui ne touche que l'outillage (Vitest, Playwright, ESLint, types) reste un `chore(bun)` ; dès qu'une dépendance embarquée dans le site ou utilisée pour le générer change, c'est un `build(bun)`.
+- Une mise à jour de dépendances qui ne touche que l'outillage (Playwright, ESLint, types) reste un `chore(bun)` ; dès qu'une dépendance embarquée dans le site ou utilisée pour le générer change, c'est un `build(bun)`.
 - En cas de doute sur l'effet, comparer le site généré avant et après (HTML, payloads, CSS, liste des fichiers).
 - **Une version par livraison** : quand une demande produit plusieurs commits, incrémenter une seule fois, dans le **dernier commit du lot**, au niveau le plus haut des commits du lot (un `fix` et un `feat` donnent une mineure). Ce commit met à jour `package.json` **et** `CHANGELOG.md` (entrée datée, rubriques « Ajouts », « Modifications », « Corrections », en français, rédigées pour un visiteur ou un membre du bureau).
 - Poser ensuite un **tag git local annoté** `vX.Y.Z` sur ce commit, sur `dev` (`git tag -a vX.Y.Z -m "Efrei Para X.Y.Z"`). Jamais de push : les tags partent avec `git push --follow-tags`.
@@ -138,7 +138,7 @@ bun install
 bun run skills        # skills Claude Code dans .claude/skills/ (une fois, puis à chaque changement du script)
 bun dev               # développement sur http://localhost:3000
 bun run lint          # ESLint (lint:fix pour corriger)
-bun run test          # Vitest : logique pure et contenu
+bun run test          # bun test : logique pure et contenu
 bun run test:e2e      # Playwright sur le site généré (après generate)
 bun run test:e2e:headed  # les mêmes dans une fenêtre Brave visible
 bun run test:all      # generate + test + test:e2e
