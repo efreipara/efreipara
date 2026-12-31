@@ -221,6 +221,8 @@ Pour mettre à jour une dépendance spécifique :
 bun update <package-name> --latest
 ```
 
+Une version publiée depuis moins de 3 jours est ignorée : voir [docs/SECURITY.md](docs/SECURITY.md#6-dépendances), exceptions comprises.
+
 ### Déploiement
 
 Le site est déployé automatiquement via Docker. La configuration se trouve dans :

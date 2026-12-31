@@ -1,0 +1,3 @@
+[install]
+# Versions publiées depuis moins de 3 jours ignorées : docs/SECURITY.md, « Dépendances »
+minimumReleaseAge = "3d"

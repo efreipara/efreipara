@@ -68,6 +68,7 @@ scripts/install-skills.sh  # skills Claude Code, à des commits épinglés, dans
 cdn/                  # originaux et fichiers générés pour le CDN, ignoré par git
 .mcp.json             # serveurs MCP du projet (Playwright sur Brave, pour Claude Code)
 .github/workflows/ci.yml  # CI : vérifications, audit, image Docker (TESTING.md)
+bunfig.toml           # délai avant d’installer une nouvelle version (SECURITY.md)
 Dockerfile            # build Bun puis service nginx
 ```
 

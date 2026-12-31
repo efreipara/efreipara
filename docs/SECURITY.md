@@ -55,6 +55,8 @@ Règles :
 
 - Toutes les dépendances servent au build : une vulnérabilité touche la machine de développement et la construction de l'image, pas le visiteur — sauf le code effectivement embarqué dans le bundle (Vue, Nuxt UI, le rendu de `<MDC>`…).
 - Après une mise à jour des paquets, `bun audit` ; une vulnérabilité critique ou élevée se traite (mise à jour ou `overrides`) avant de publier.
+- Une version publiée depuis moins de 3 jours n'est pas installée (`minimumReleaseAge` dans [`bunfig.toml`](../bunfig.toml)) : une version piratée est souvent retirée dans ce délai. Le réglage joue quand Bun choisit une version (`bun add`, `bun update`), paquets indirects compris ; celles de `bun.lock` restent installées telles quelles, en CI et dans Docker aussi.
+- Un correctif urgent plus récent s'autorise version par version, après relecture : `minimumReleaseAgeExcludes = ["paquet@1.2.3"]`, avec ses propres dépendances si elles sont récentes elles aussi. L'exception se retire une fois les 3 jours passés.
 - Les `overrides` en place et leur raison sont dans `package.json` (champ `//overrides`) ; on les retire dès que les paquets concernés acceptent d'eux-mêmes la version corrigée.
 - Les skills Claude Code ne sont pas dans le dépôt : `scripts/install-skills.sh` les télécharge à des commits épinglés (git vérifie le contenu contre le hash) et n'exécute rien de ce qu'il récupère. Changer un commit épinglé suppose de relire le diff du skill.
 
