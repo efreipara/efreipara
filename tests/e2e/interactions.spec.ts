@@ -313,7 +313,7 @@ test.describe('réduire les animations', () => {
       route.fulfill({ contentType: 'image/png', body: pixel }),
     )
     await gotoReady(page, '/activites/tandem')
-    const container = page.locator('[aria-roledescription="carousel"] [data-slot="container"]')
+    const container = page.locator('[aria-roledescription="carrousel"] [data-slot="container"]')
     test.skip((await container.count()) === 0, 'pas de carrousel : CDN_URL vide au build')
 
     const position = () => container.evaluate((el) => getComputedStyle(el).transform)
@@ -456,7 +456,7 @@ test.describe('activités', () => {
 
     // OA n'a pas de photos de carrousel (imageCount: 0)
     await gotoReady(page, '/activites/oa')
-    await expect(page.locator('[aria-roledescription="carousel"]')).toHaveCount(0)
+    await expect(page.locator('[aria-roledescription="carrousel"]')).toHaveCount(0)
   })
 })
 
