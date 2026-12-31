@@ -16,7 +16,7 @@ describe('imports automatiques', () => {
   it.each(files)('%s : chaque export est vu par Nuxt', async (file) => {
     const declared = [
       ...readFileSync(file, 'utf8').matchAll(/^export (?:async )?(?:const|function|class) (\w+)/gm),
-    ].map((match) => match[1])
+    ].map((match) => match[1]!)
     const scanned = (await scanExports(join(process.cwd(), file), false)).map(({ name }) => name)
     expect(declared.filter((name) => !scanned.includes(name))).toEqual([])
   })

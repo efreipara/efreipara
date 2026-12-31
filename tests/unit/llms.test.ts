@@ -5,9 +5,12 @@ const item = (title: string) => ({ title, description: `${title}, en détail` })
 
 const data = (overrides: Partial<LlmsData> = {}): LlmsData => ({
   seo: {
-    defaults: { siteName: 'Efrei Para', baseUrl: 'https://efreipara.fr' },
+    defaults: {
+      siteName: 'Efrei Para',
+      baseUrl: 'https://efreipara.fr',
+    } as LlmsData['seo']['defaults'],
     pages: { index: { title: 'Efrei Para', description: 'Défie la gravité' } },
-  } as LlmsData['seo'],
+  },
   home: {
     about: { paragraphs: ['Le club de parachutisme'] },
     why: { title: 'Pourquoi Efrei Para ?', items: [item('Accessible')] },

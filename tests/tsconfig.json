@@ -1,0 +1,10 @@
+{
+  // Réglages de l'application, plus les types de Bun (bun:test, serve.ts)
+  "extends": "../.nuxt/tsconfig.app.json",
+  "compilerOptions": {
+    "types": ["bun"],
+    "tsBuildInfoFile": "../.nuxt/cache/typecheck/tsconfig.tests.tsbuildinfo"
+  },
+  "include": ["../.nuxt/nuxt.d.ts", "./**/*.ts"],
+  "exclude": []
+}
