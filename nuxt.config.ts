@@ -39,6 +39,15 @@ export default defineNuxtConfig({
     'rehype-target-blank': fileURLToPath(new URL('./rehype-target-blank.mjs', import.meta.url)),
   },
 
+  // Types de Bun (tests, scripts) tenus hors de app/ : son code tourne dans le navigateur
+  typescript: {
+    appTsConfig: {
+      compilerOptions: {
+        paths: { bun: [fileURLToPath(new URL('./types/no-bun.d.ts', import.meta.url))] },
+      },
+    },
+  },
+
   modules: [
     '@nuxt/ui',
     '@nuxtjs/plausible',

@@ -58,6 +58,7 @@ content.schemas.ts    # source et schéma Zod de chaque collection (importés au
 content.routes.ts     # routes de redirection, raccourcis d'activité, adresses courtes de /bio et invitation Discord lus dans le contenu (prérendu, image, tests)
 content.config.ts     # déclare une collection par langue et par source (home_fr…) à partir de content.schemas.ts
 nuxt.config.ts        # modules, icônes, polices, Content, Plausible, prérendu, minification
+types/no-bun.d.ts     # tient les types de Bun hors de app/ (nuxt.config.ts, typescript.appTsConfig)
 rehype-target-blank.mjs  # plugin Markdown : liens externes en nouvel onglet
 public/               # polices, favicon, icône tactile, robots.txt, images OpenGraph (seo/), logos partenaires
 nginx/                # templates de configuration (serveur, en-têtes de sécurité)
