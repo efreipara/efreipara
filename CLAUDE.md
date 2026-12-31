@@ -15,7 +15,7 @@ La documentation est découpée par usage dans `docs/`. **Lire le ou les documen
 | [`docs/CONTENT.md`](docs/CONTENT.md)             | Collections, champs, formats, fichiers attendus sur le CDN       | modifier `content/`, `content.schemas.ts`, ajouter une activité    |
 | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Thème, couleurs, polices, icônes, composants réutilisables       | toucher à l'interface                                              |
 | [`docs/SECURITY.md`](docs/SECURITY.md)           | Modèle de menace, invariants (secrets, `v-html`, CSP, dépôt)     | ajouter une variable, un `v-html`, une origine externe, un en-tête |
-| [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md)       | Conventions de code, Prettier, ESLint, format des commits        | écrire du code ou un commit                                        |
+| [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md)       | Conventions de code, `bun fmt`, ESLint, format des commits       | écrire du code ou un commit                                        |
 | [`docs/TESTING.md`](docs/TESTING.md)             | Vérifications avant de livrer                                    | terminer une livraison                                             |
 | [`docs/plausible/`](docs/plausible/README.md)    | Noms des événements Plausible, création des Goals                | créer les Goals d'un site Plausible                                |
 
@@ -32,7 +32,7 @@ Installation et variables d'environnement : `README.md` ; historique des version
 | `content.schemas.ts`, collection, champ, format, nommage des images du CDN | `docs/CONTENT.md`                   |
 | Couleur, police, icône, règle visuelle, composant réutilisable             | `docs/DESIGN_SYSTEM.md`             |
 | Secret, `v-html`, origine externe, CSP, en-tête, image Docker              | `docs/SECURITY.md`                  |
-| Convention, Prettier, ESLint, format des commits                           | `docs/CODE_STYLE.md`                |
+| Convention, `bun fmt`, ESLint, format des commits                          | `docs/CODE_STYLE.md`                |
 | Outil de test, script, liste de vérifications, CI                          | `docs/TESTING.md`                   |
 | Lien, libellé de lien ou page ajouté, renommé ou retiré                    | `docs/plausible/` (`bun run goals`) |
 | Variable d'environnement, installation, édition de contenu                 | `README.md` + `.env.example`        |
@@ -52,7 +52,7 @@ Installation et variables d'environnement : `README.md` ; historique des version
 - Icônes : `@nuxt/icon` (Tabler, Simple Icons, collections maison), embarquées au build
 - Audience : **Plausible**
 - Service : **nginx** non-root dans **Docker**
-- Qualité : **ESLint** (`@nuxt/eslint`), **Prettier**, CI **GitHub Actions** (obligatoire pour fusionner vers `main`)
+- Qualité : **ESLint** (`@nuxt/eslint`), **`bun fmt`**, CI **GitHub Actions** (obligatoire pour fusionner vers `main`)
 
 ## Documentation et MCP
 
@@ -121,11 +121,11 @@ Détail dans [`docs/CODE_STYLE.md`](docs/CODE_STYLE.md). L'essentiel :
 | `perf`                                       | site livré plus rapide ou plus léger                                                                                                                                | **corrective**                 |
 | `build`                                      | dépendances, `Dockerfile`, nginx, config de build : **corrective** si ce qui est servi change (dépendance embarquée dans le site, image, en-têtes), sinon inchangée | corrective ou inchangée        |
 | `refactor`                                   | code réécrit, site généré identique (sinon ce n'est pas un refactor)                                                                                                | inchangée                      |
-| `style`                                      | mise en forme du code uniquement (Prettier) ; un changement d'apparence est un `feat` ou un `fix`                                                                   | inchangée                      |
+| `style`                                      | mise en forme du code uniquement (`bun fmt`) ; un changement d'apparence est un `feat` ou un `fix`                                                                  | inchangée                      |
 | `test`, `docs`, `ci`, `chore`                | tests, documentation, outillage de dev (Vitest, Playwright, ESLint…), configuration Claude                                                                          | inchangée                      |
 | `!` après le type, ou pied `BREAKING CHANGE` | changement incompatible : adresse publique supprimée ou renommée sans redirection                                                                                   | **majeure** (1.1.0 → 2.0.0)    |
 
-- Une mise à jour de dépendances qui ne touche que l'outillage (Vitest, Playwright, ESLint, Prettier, types) reste un `chore(bun)` ; dès qu'une dépendance embarquée dans le site ou utilisée pour le générer change, c'est un `build(bun)`.
+- Une mise à jour de dépendances qui ne touche que l'outillage (Vitest, Playwright, ESLint, types) reste un `chore(bun)` ; dès qu'une dépendance embarquée dans le site ou utilisée pour le générer change, c'est un `build(bun)`.
 - En cas de doute sur l'effet, comparer le site généré avant et après (HTML, payloads, CSS, liste des fichiers).
 - **Une version par livraison** : quand une demande produit plusieurs commits, incrémenter une seule fois, dans le **dernier commit du lot**, au niveau le plus haut des commits du lot (un `fix` et un `feat` donnent une mineure). Ce commit met à jour `package.json` **et** `CHANGELOG.md` (entrée datée, rubriques « Ajouts », « Modifications », « Corrections », en français, rédigées pour un visiteur ou un membre du bureau).
 - Poser ensuite un **tag git local annoté** `vX.Y.Z` sur ce commit, sur `dev` (`git tag -a vX.Y.Z -m "Efrei Para X.Y.Z"`). Jamais de push : les tags partent avec `git push --follow-tags`.
@@ -143,7 +143,7 @@ bun run test:e2e      # Playwright sur le site généré (après generate)
 bun run test:e2e:headed  # les mêmes dans une fenêtre Brave visible
 bun run test:all      # generate + test + test:e2e
 bun run goals         # liste des Goals Plausible (docs/plausible/), après generate
-bun run format        # Prettier sur tout le dépôt
+bun run format        # bun fmt sur tout le dépôt
 bun run generate      # génère le site statique dans .output/public
 bun run preview       # sert le site généré sur http://127.0.0.1:4173 (règles de nginx)
 bun run docker:build  # image Docker à partir du .env

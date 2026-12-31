@@ -81,11 +81,11 @@ bun run docker:build # quand le Dockerfile, nginx, les variables ou les dépenda
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) tourne sur les runners de GitHub à chaque PR (un run par commit poussé), ou à la main sur une branche : onglet Actions, ou `gh workflow run ci.yml --ref dev`. Ses trois jobs sont **obligatoires pour fusionner vers `main`** (ruleset « main : PR obligatoire ») :
 
-| Job             | Ce qu'il vérifie                                                                                                                                                                                           |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `verifications` | `bun install --frozen-lockfile`, Prettier (`--check`), lint, typecheck, Vitest, `generate` (échoue si le journal contient une erreur de prérendu), puis Playwright sur le Chromium de Playwright, headless |
-| `audit`         | `bun audit --audit-level=high` : aucune faille élevée ou critique ([SECURITY.md](SECURITY.md#6-dépendances))                                                                                               |
-| `docker`        | construction de l'image, puis le conteneur : `/` en 200 avec la CSP, une page inconnue et `/.env` en 404                                                                                                   |
+| Job             | Ce qu'il vérifie                                                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verifications` | `bun install --frozen-lockfile`, `bun fmt --check`, lint, typecheck, Vitest, `generate` (échoue si le journal contient une erreur de prérendu), puis Playwright sur le Chromium de Playwright, headless |
+| `audit`         | `bun audit --audit-level=high` : aucune faille élevée ou critique ([SECURITY.md](SECURITY.md#6-dépendances))                                                                                            |
+| `docker`        | construction de l'image, puis le conteneur : `/` en 200 avec la CSP, une page inconnue et `/.env` en 404                                                                                                |
 
 - Les variables d'environnement y ont des valeurs fictives (`https://cdn.example.org`…) : le site se génère avec vidéo et carrousels, les tests e2e coupant de toute façon les requêtes externes.
 - En cas d'échec de Playwright, le rapport HTML est joint au run (artefact `playwright-report`, 7 jours).

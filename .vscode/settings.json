@@ -3,8 +3,15 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
+  "editor.formatOnSave": false,
+  "emeraldwalk.runonsave": {
+    "commands": [
+      {
+        "match": "\\.(vue|ts|js|mjs|css|json|ya?ml|md|toml|html)$",
+        "cmd": "bun fmt --no-script \"${file}\""
+      }
+    ]
+  },
   "cSpell.language": "en,fr",
   "files.associations": {
     "*.css": "tailwindcss"
@@ -15,7 +22,8 @@
   "tailwindCSS.classAttributes": ["class", "ui"],
   "tailwindCSS.classFunctions": ["defineAppConfig"],
   "[svg]": {
-    "editor.defaultFormatter": "jock.svg"
+    "editor.defaultFormatter": "jock.svg",
+    "editor.formatOnSave": true
   },
   "cSpell.words": ["efreipara", "efrei"]
 }

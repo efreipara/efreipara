@@ -1,3 +1,12 @@
 [install]
 # Versions publiées depuis moins de 3 jours ignorées : docs/SECURITY.md, « Dépendances »
 minimumReleaseAge = "3d"
+
+# bun fmt : mise en forme de tout le dépôt (docs/CODE_STYLE.md)
+[fmt]
+semi = false
+singleQuote = true
+printWidth = 100
+vueIndentScriptAndStyle = true
+htmlWhitespaceSensitivity = "ignore"
+sortTailwindcss = true

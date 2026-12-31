@@ -126,8 +126,8 @@ bun lint
 # Vérifier les types (vue-tsc)
 bun run typecheck
 
-# Pour formatter le code avec Prettier
-bun format
+# Pour formater le code (bun fmt)
+bun run format
 
 # Tests : logique et contenu (Vitest), puis site généré (Playwright, sur Brave ou Chromium)
 bun run test

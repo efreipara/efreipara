@@ -20,7 +20,7 @@
 | Icônes                   | `@nuxt/icon` : Tabler, Simple Icons et collections maison, embarquées au build                                                  |
 | Audience                 | Plausible (`@nuxtjs/plausible`), instance auto-hébergée (`PLAUSIBLE_URL`)                                                       |
 | Mise en forme du contenu | `<MDC>` de `@nuxtjs/mdc` (fourni par Nuxt Content) : Markdown des champs YAML analysé au `generate`, rendu en éléments Vue      |
-| Qualité                  | ESLint (`@nuxt/eslint`) + Prettier (plugin Tailwind)                                                                            |
+| Qualité                  | ESLint (`@nuxt/eslint`) + `bun fmt` (classes Tailwind triées)                                                                   |
 
 `typescript` est bloqué en `6.0.x` (commentaire dans `package.json`) tant que `typescript-eslint` ne gère pas TS 7. Les images sont des `<img>` simples pointant vers le CDN (pas de `@nuxt/image`).
 
@@ -68,7 +68,7 @@ scripts/install-skills.sh  # skills Claude Code, à des commits épinglés, dans
 cdn/                  # originaux et fichiers générés pour le CDN, ignoré par git
 .mcp.json             # serveurs MCP du projet (Playwright sur Brave, pour Claude Code)
 .github/workflows/ci.yml  # CI : vérifications, audit, image Docker (TESTING.md)
-bunfig.toml           # délai avant d’installer une nouvelle version (SECURITY.md)
+bunfig.toml           # délai avant d’installer une nouvelle version (SECURITY.md), réglages de bun fmt (CODE_STYLE.md)
 Dockerfile            # build Bun puis service nginx
 ```
 
